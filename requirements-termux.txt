@@ -1,0 +1,12 @@
+# Code Archaeologist: runtime dependencies for Termux (Android).
+# run_server.sh installs these with the Termux User Repository index for prebuilt wheels
+# (pydantic-core) and keeps SQLAlchemy in pure-Python mode, so no Rust toolchain is needed.
+# Plain uvicorn is used on purpose: the [standard] extras need native builds that rarely work on Android.
+fastapi>=0.110
+uvicorn>=0.29
+networkx>=3.2
+pydantic>=2.6
+SQLAlchemy>=2.1
+Jinja2>=3.1
+GitPython>=3.1
+Markdown>=3.5

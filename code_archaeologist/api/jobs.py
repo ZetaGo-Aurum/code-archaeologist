@@ -145,7 +145,7 @@ class JobManager:
             event = self._cancel_events.get(job_id)
             if event is not None:
                 event.set()
-            job.message = "Cancellation requested…"
+            job.message = "Cancellation requested."
             return True
 
     def list(self) -> list[dict[str, Any]]:

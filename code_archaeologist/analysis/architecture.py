@@ -163,7 +163,7 @@ def analyze_architecture(
             if _is_allowed_flow(source_layer, target_layer):
                 consistent += 1
             else:
-                violations.append(f"{edge.source} ({source_layer}) → {edge.target} ({target_layer})")
+                violations.append(f"{edge.source} ({source_layer}) -> {edge.target} ({target_layer})")
     consistency = consistent / cross_total if cross_total else 0.5
 
     domain_edges_outside = 0

@@ -194,7 +194,7 @@ def analyze_git_history(root: Path, config: AnalysisConfig) -> GitEvolutionRepor
             modified_src = sorted({p for p in modified if _is_source_path(p, config.exclude_patterns)})
             message = (commit.message or "").strip()
             if len(message) > 600:
-                message = message[:600] + "…"
+                message = message[:600] + "..."
             entries.append(
                 CommitEntry(
                     hash=commit.hexsha,
@@ -272,7 +272,7 @@ def analyze_git_history(root: Path, config: AnalysisConfig) -> GitEvolutionRepor
                     flags.append(
                         StructuralFlag(
                             severity="notice", code="structure_shrink", commit=short,
-                            message=f"Total LOC dropped {drop:.0f}% ({prev_snapshot.loc} → {snapshot.loc}) (commit {short})",
+                            message=f"Total LOC dropped {drop:.0f}% ({prev_snapshot.loc} to {snapshot.loc}) (commit {short})",
                         )
                     )
                 if prev_snapshot.edges > 0 and snapshot.edges > prev_snapshot.edges * 1.25 and snapshot.edges - prev_snapshot.edges >= 5:

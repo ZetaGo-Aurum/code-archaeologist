@@ -4,6 +4,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
+import shutil
+import subprocess
 import sys
 import webbrowser
 from pathlib import Path
@@ -46,7 +49,7 @@ DEFAULT_EXPORTS = ["json", "markdown", "html", "csv", "docs-markdown", "docs-htm
 
 def _print_summary(result: AnalysisResult) -> None:
     s = result.summary
-    print(f"\n{TOOL_NAME} v{result.tool_version} — analysis {result.analysis_id}")
+    print(f"\n{TOOL_NAME} v{result.tool_version}, analysis {result.analysis_id}")
     print(f"Project : {result.project_name} ({result.project_path})")
     print(f"Duration: {result.duration_seconds:.2f}s    DNA: {result.dna.fingerprint}")
     print("-" * 62)
@@ -64,7 +67,7 @@ def _print_summary(result: AnalysisResult) -> None:
         for warning in result.warnings[:5]:
             print(f"Warning: {warning}")
         if len(result.warnings) > 5:
-            print(f"… and {len(result.warnings) - 5} more warning(s)")
+            print(f"...and {len(result.warnings) - 5} more warning(s)")
     print()
 
 
@@ -173,6 +176,28 @@ def _cmd_scan(args: argparse.Namespace) -> int:
     return 0
 
 
+def is_termux() -> bool:
+    """True when running inside Termux on Android."""
+    prefix = os.environ.get("PREFIX", "")
+    return bool(os.environ.get("TERMUX_VERSION")) or "com.termux" in prefix
+
+
+def open_browser(url: str) -> None:
+    """Open the dashboard. Termux uses termux-open-url (Termux:API not required)."""
+    if is_termux():
+        opener = shutil.which("termux-open-url") or shutil.which("xdg-open")
+        if opener:
+            try:
+                subprocess.Popen([opener, url], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)  # noqa: S603
+                return
+            except OSError:  # pragma: no cover - device specific
+                pass
+    try:
+        webbrowser.open(url)
+    except Exception:  # pragma: no cover - headless environments
+        pass
+
+
 def _cmd_serve(args: argparse.Namespace) -> int:
     import uvicorn
 
@@ -185,17 +210,16 @@ def _cmd_serve(args: argparse.Namespace) -> int:
     host, port = args.host, args.port
     url_host = "127.0.0.1" if host in {"0.0.0.0", "::"} else host
     url = f"http://{url_host}:{port}"
-    print(f"{TOOL_NAME} v{__version__} — local server")
+    print(f"{TOOL_NAME} v{__version__}, local server")
     print(f"Dashboard: {url}")
     print(f"API docs : {url}/api/docs")
     print(f"Data dir : {app.state.data_dir}")
     if host not in {"127.0.0.1", "localhost", "::1"}:
         print("WARNING: you are binding to a non-loopback address. The API has no authentication; use it only on trusted networks.")
+    if is_termux():
+        print("Termux   : open the dashboard URL in any Android browser on this device.")
     if args.open and not args.no_browser:
-        try:
-            webbrowser.open(url)
-        except Exception:  # pragma: no cover - headless environments
-            pass
+        open_browser(url)
     uvicorn.run(app, host=host, port=port, log_level=args.log_level, access_log=False)
     return 0
 
@@ -203,7 +227,7 @@ def _cmd_serve(args: argparse.Namespace) -> int:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="archaeologist",
-        description=f"{TOOL_NAME} v{__version__} — codebase archaeology and architecture intelligence platform (local-first, read-only).",
+        description=f"{TOOL_NAME} v{__version__}: codebase archaeology and architecture intelligence platform (local-first, read-only).",
     )
     parser.add_argument("--version", action="version", version=f"{TOOL_NAME} {__version__}")
     parser.add_argument("--verbose", action="store_true", help="enable debug logging")

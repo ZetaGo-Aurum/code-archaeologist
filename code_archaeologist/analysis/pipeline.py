@@ -1,4 +1,4 @@
-"""Analysis pipeline: scan → parse (cached, parallel) → analyze → summarize."""
+"""Analysis pipeline: scan, parse (cached, parallel), analyze, summarize."""
 
 from __future__ import annotations
 

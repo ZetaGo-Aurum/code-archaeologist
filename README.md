@@ -1,124 +1,145 @@
 <p align="center">
-<img src="./docs/screenshot-overview.png" alt="Code Archaeologist dashboard" width="100%">
-</p>
-<p align="center">
-<img src="https://img.shields.io/badge/Version-1.0.0-blue?style=for-the-badge">
-<img src="https://img.shields.io/badge/BY-ZetaGo--Aurum-purple?style=for-the-badge">
-<img src="https://img.shields.io/badge/Python-3.12%2B-yellow?style=for-the-badge&logo=python&logoColor=white">
-</p>
-<p align="center">
-<img src="https://img.shields.io/badge/Brand-ALEOCROPHIC-blueviolet?style=flat-square">
-<img src="https://img.shields.io/badge/Local--First-No%20Upload-success?style=flat-square">
-<img src="https://img.shields.io/badge/Read--Only-Source%20Never%20Touched-brightgreen?style=flat-square">
-<img src="https://img.shields.io/badge/Tests-96%20passed%20%C2%B7%203%20skipped-orange?style=flat-square">
-<img src="https://img.shields.io/badge/License-MIT-red?style=flat-square">
+<b>English</b> | <a href="./README.id.md">Bahasa Indonesia</a>
 </p>
 
-<h1 align="center">⛏️ Code Archaeologist</h1>
-<p align="center"><b>Intelligent Codebase Archaeology &amp; Architecture Intelligence Platform</b></p>
-<p align="center"><i>Static analysis · Dependency graphs · Evidence-based dead code · Architecture inference · Codebase DNA · Change impact · Git time machine · Automatic technical documentation</i></p>
+<p align="center">
+<img src="./docs/screenshot-overview.png" alt="Overview, light theme" width="32%">
+<img src="./docs/screenshot-dependency-graph.png" alt="Dependency graph, dark theme" width="32%">
+<img src="./docs/screenshot-complexity.png" alt="Complexity in Indonesian, dark theme" width="32%">
+</p>
+
+<p align="center">
+<img src="https://img.shields.io/badge/Version-1.1.0-1b1a17?style=for-the-badge">
+<img src="https://img.shields.io/badge/By-ZetaGo--Aurum-b5851a?style=for-the-badge">
+<img src="https://img.shields.io/badge/Python-3.12%2B-3776ab?style=for-the-badge&logo=python&logoColor=white">
+</p>
+<p align="center">
+<img src="https://img.shields.io/badge/Brand-ALEOCROPHIC-6a4ce2?style=flat-square">
+<img src="https://img.shields.io/badge/Local--first-no%20upload-0aac23?style=flat-square">
+<img src="https://img.shields.io/badge/Read--only-source%20never%20touched-008a17?style=flat-square">
+<img src="https://img.shields.io/badge/Termux-supported-000000?style=flat-square&logo=android&logoColor=white">
+<img src="https://img.shields.io/badge/UI-English%20%7C%20Indonesia-257de0?style=flat-square">
+<img src="https://img.shields.io/badge/License-MIT-ec4647?style=flat-square">
+</p>
+
+<h1 align="center">Code Archaeologist</h1>
+<p align="center"><b>Read an unfamiliar codebase the way an archaeologist reads a dig site.</b></p>
+<p align="center">Dependency graphs, evidence-based dead code, architecture inference, codebase DNA, change impact, Git history and generated documentation. Everything runs on your own machine.</p>
 
 <div align="center">
-  <a href="https://trakteer.id/Aleocrophic/tip" target="_blank"><img src="https://img.shields.io/badge/☕%20Trakteer-Support%20the%20Developer-ff5e5b?style=for-the-badge" alt="Trakteer"></a>
-  <a href="https://chat.whatsapp.com/KwTSsF7t5868ERksMPamyQ" target="_blank"><img src="https://img.shields.io/badge/💬%20WhatsApp-Join%20Community-25D366?style=for-the-badge" alt="WhatsApp Community"></a>
+  <a href="https://trakteer.id/Aleocrophic/tip" target="_blank"><img src="https://img.shields.io/badge/Trakteer-Support%20the%20developer-ff5e5b?style=for-the-badge" alt="Trakteer"></a>
+  <a href="https://chat.whatsapp.com/KwTSsF7t5868ERksMPamyQ" target="_blank"><img src="https://img.shields.io/badge/WhatsApp-Join%20the%20community-25D366?style=for-the-badge" alt="WhatsApp community"></a>
 </div>
 
 ---
 
-## 🆕 What's New in v1.0.0
+## What's new in 1.1.0
 
-- **First public release** — a complete, local-first codebase analysis platform with a FastAPI backend, a dark glassmorphism web dashboard, a CLI and a portable live server.
-- **Multi-language parsing** — Python (full `ast` analysis) plus JavaScript, TypeScript, Go, Rust and Java via tree-sitter.
-- **Dependency intelligence** — file, module, inheritance and call graphs, strongly-connected-component cycle detection, depth analysis, coupled components and external dependencies.
-- **Evidence-based dead code discovery** — every finding carries a confidence score, tier (`likely` / `possible` / `review`), reasons and evidence. Nothing is called "dead" just because a direct reference is missing.
-- **Architecture reconstruction** — Layered, MVC, Clean, Hexagonal, Plugin-Based, Microservices and Monolith, always presented as an **inference** with scores, evidence and layer assignment.
-- **Codebase DNA + Architectural Health Score** — a structural fingerprint (`dna-…`) you can compare across versions, and a configurable, honest health score with a visible disclaimer.
-- **Git Archaeology** — commit-by-commit structural snapshots, module creation/deletion tracking, evolution series and suspicious structural flags (read-only).
-- **Change Impact Prediction** — pick a file, get affected components with depth, confidence and explanations.
-- **Export everything** — JSON, CSV (files, symbols, dead code, complexity), Markdown, HTML, documentation (MD/HTML), architecture docs and graph data, all stamped with tool version, timestamp, project id and settings.
-- **Portable live server** — one launcher for Windows (`run_server.bat`) and Linux / macOS / Termux (`run_server.sh`). Data lives inside the project folder in `data/`.
+- **New dashboard design.** A calm editorial layout with one gold accent, hairline borders and a light theme by default. The dark theme is one click away. No glassmorphism, no gradients.
+- **Better graphs.** Every chart has a hover and keyboard tooltip. The dependency graph highlights neighbours on hover, curves two-way edges so cycles are easy to spot, supports pinch zoom and drag on touch screens, and has zoom, fit, label and pause controls. It uses a Barnes-Hut layout, so large graphs stay smooth.
+- **New charts.** A file scatter (size against peak complexity), Git evolution as small multiples with a shared crosshair (no more mixed scales on one axis), a radar and colour strip for the codebase DNA, and a table view behind every bar chart.
+- **Bahasa Indonesia.** The whole interface switches between English and Indonesian. Server-generated analysis text (notes, reasons, explanations) is translated as well. Numbers and dates follow the chosen language.
+- **Termux support.** `run_server.sh` detects Termux, installs what it needs and opens the dashboard in the Android browser. The layout works on phone screens.
+- **Rendered documentation.** Reports are shown as formatted pages, with a switch to raw Markdown.
+- **Cleaner text.** Reports, exports and the CLI no longer use typographic dashes or arrows.
 
 ---
 
-## 📸 Screenshots
-
-<p align="center">
-<img src="./docs/screenshot-overview.png" alt="Overview tab — dashboard, health score, architecture inference" width="100%">
-<br><i>Overview — headline numbers, architectural health (with disclaimer) and architecture inference</i>
-</p>
+## Screenshots
 
 <table>
 <tr>
-<td width="50%">
-<img src="./docs/screenshot-dependency-graph.png" alt="Dependency Graph tab" width="100%">
-<p align="center"><i>Interactive dependency graph — zoom, pan, layer colors, cycle highlighting</i></p>
-</td>
-<td width="50%">
-<img src="./docs/screenshot-dead-code.png" alt="Dead Code Analysis tab" width="100%">
-<p align="center"><i>Dead code candidates — confidence, tier, reasons and evidence</i></p>
-</td>
+<td align="center" valign="top"><img src="./docs/screenshot-dead-code.png" alt="Dead code findings" width="250"><br><sub>Dead code with confidence, reasons and evidence</sub></td>
+<td align="center" valign="top"><img src="./docs/screenshot-mobile-id.png" alt="Phone layout in Indonesian" width="150"><br><sub>Phone layout in Indonesian</sub></td>
+<td align="center" valign="top"><img src="./docs/screenshot-mobile-graph.png" alt="Graph on a phone" width="150"><br><sub>Dependency graph on a phone</sub></td>
 </tr>
 </table>
 
-> Screenshots were taken from the running local dashboard on Windows 11, analyzing the bundled `samples/demo_shop` fixture.
+Top row: overview (light), dependency graph (dark), complexity in Indonesian (dark). All screenshots show the bundled `samples/demo_shop` project.
 
 ---
 
-## ⚡ Why Code Archaeologist?
+## Why Code Archaeologist?
 
-| Question | Typical linter / metrics tool | Code Archaeologist |
+| Question | Typical linter or metrics tool | Code Archaeologist |
 | --- | --- | --- |
-| What does this unfamiliar codebase look like? | ❌ | ✅ File/module/class/function graph + architecture inference |
-| Who depends on this file? | Partial | ✅ Transitive reverse dependency walk with explanations |
-| Is this code dead? | Sometimes binary | ✅ Confidence + evidence + dynamic/framework protection rules |
-| Are there circular dependencies? | ❌ | ✅ File-level and class-level cycle groups with explanations |
-| How did the architecture evolve? | ❌ | ✅ Git time machine with per-commit structural snapshots |
-| Can I compare two versions? | ❌ | ✅ Codebase DNA fingerprint and similarity |
-| Does it create reports I can share? | Partial | ✅ JSON, CSV, Markdown, HTML, docs, architecture docs, graph data |
-| Does it upload my source code? | Varies | ✅ Never — local-first, no external calls, no telemetry |
-| Does it execute my code? | Varies | ✅ Never — static parsing only, read-only |
+| What does this codebase look like? | No | File, module, class and function graphs plus an architecture guess |
+| Who depends on this file? | Partly | Reverse dependency walk with an explanation per file |
+| Is this code dead? | Often yes or no | Confidence score, reasons, evidence and protection rules for dynamic code |
+| Are there circular imports? | No | File-level and class-level cycle groups |
+| How did the structure change? | No | Per-commit structural snapshots from Git |
+| Can I compare two versions? | No | Codebase DNA fingerprint and similarity |
+| Can I share the results? | Partly | JSON, CSV, Markdown, HTML, docs and graph exports |
+| Does it upload my code? | Varies | Never. No external calls, no telemetry |
+| Does it run my code? | Varies | Never. Static parsing only, read-only |
 
 ---
 
-## 🧭 The Ten Tabs
+## The ten views
 
-| # | Tab | What you get |
+| # | View | What you get |
 | --- | --- | --- |
-| 1 | **Overview** | Source files, modules, classes, functions, dependency count, circular dependencies, dead code candidates, complexity distribution, health score, architecture inference, DNA summary |
-| 2 | **Project Explorer** | Directory tree, file metadata, extracted symbols with line numbers, imports, outgoing/incoming dependencies, source viewer with line highlight, quick file filter |
-| 3 | **Dependency Graph** | Canvas force-directed graph (no CDN), zoom & pan, search & highlight, filters, cluster by module, cycle-only view, File / Symbol levels, node detail panel |
-| 4 | **Architecture Map** | Inferred patterns with scores and evidence, layer assignment, module graph, inference notes |
-| 5 | **Dead Code Analysis** | Findings table with confidence, tier, reasons, evidence, suggestion; filters by tier / kind / threshold; dynamic signals; documented limitations |
-| 6 | **Complexity Analysis** | Complexity distribution, top complex symbols, maintainability index (Python), per-file table with sorting and filtering |
-| 7 | **Change Impact** | Select one or more changed files, get impacted components with depth, confidence, relationship kinds and explanations, plus an impact sub-graph |
-| 8 | **Git Archaeology** | Evolution series, commits, files added/deleted/modified per commit, metric deltas, structural flags, snapshot limits |
-| 9 | **Documentation** | Generated technical documentation (Markdown), analysis report, architecture doc — preview, copy and download |
-| 10 | **Settings** | Analysis defaults persisted to `data/settings.json` (exclusions, limits, dead-code threshold, health weights, Git options, graph node limit), reset to defaults, cache stats/clear |
+| 1 | **Overview** | Key numbers, architectural health with per-metric bars, architecture guess, complexity distribution, languages, file categories, codebase DNA |
+| 2 | **Explorer** | Folder tree, symbol and file search, symbols with signatures and line numbers, incoming and outgoing dependencies, source viewer |
+| 3 | **Dependency graph** | File or symbol level, search highlight, cycles only, group by module, neighbour focus, touch and pinch support, detail panel |
+| 4 | **Architecture** | Pattern scores with evidence, component map, detected layers, components table |
+| 5 | **Dead code** | Findings with confidence, tier, reasons, evidence and a suggestion; filters by tier, kind and threshold |
+| 6 | **Complexity** | File scatter, distribution, most complex functions, sortable file table, maintainability index for Python |
+| 7 | **Change impact** | Pick files you plan to change and see affected files with depth, confidence and an explanation, plus an impact graph |
+| 8 | **Git history** | Evolution of lines, edges and cycles as small multiples, structural flags, commit table |
+| 9 | **Documentation** | Analysis report, technical documentation and architecture document, rendered or as Markdown, copy and download |
+| 10 | **Settings** | Analysis defaults, language, theme, cache, privacy notes and an About section |
 
 ---
 
-## 🚀 Quick Start (Portable Live Server)
+## Quick start
 
 ### Requirements
 
-- **Python 3.12+** (tested on Python 3.13)
-- Windows 10/11, Linux, macOS or Termux
-- No database server, no Node.js, no internet connection needed at runtime
+- Python 3.12 or newer
+- Windows 10/11, Linux, macOS or Android with Termux
+- No database server, no Node.js and no internet connection at runtime
 
-### Windows — one click
+### Windows
 
 ```bat
 run_server.bat
 ```
 
-The launcher creates a local virtual environment in `.venv` on first run, installs `requirements.txt`, then starts the dashboard on **http://127.0.0.1:8765** and opens your browser.
+The launcher creates a virtual environment in `.venv` on first run, installs `requirements.txt` and opens **http://127.0.0.1:8765**.
 
-### Linux / macOS / Termux
+### Linux and macOS
 
 ```bash
 chmod +x run_server.sh
 ./run_server.sh
 ```
+
+### Android (Termux)
+
+Install Termux from F-Droid or the official GitHub releases, then:
+
+```bash
+pkg update && pkg upgrade
+pkg install git
+git clone https://github.com/ZetaGo-Aurum/code-archaeologist.git
+cd code-archaeologist
+bash run_server.sh
+```
+
+What the launcher does on Termux:
+
+1. Installs `python`, `python-pip`, `git` and `build-essential` with `pkg` when they are missing.
+2. Creates `.venv` and installs `requirements-termux.txt`. Prebuilt Android wheels (for example `pydantic-core`) come from the [Termux User Repository](https://termux-user-repository.github.io/pypi/) index, so no Rust toolchain is needed. SQLAlchemy is installed in pure-Python mode.
+3. Tries to build the tree-sitter grammars (JavaScript, TypeScript, Go, Rust, Java). This compiles C code on the phone and can take a few minutes. If it fails, Python analysis still works and other languages are counted but not parsed.
+4. Starts the server on `127.0.0.1:8765` and opens the dashboard in the Android browser through `termux-open-url`.
+
+Tips for Termux:
+
+- To analyze folders in phone storage, run `termux-setup-storage` once and use a path such as `/storage/emulated/0/Projects/my-app`.
+- Run `termux-wake-lock` if Android stops the server while Termux is in the background.
+- Use another port with `CA_PORT=9000 bash run_server.sh`.
+- The first install is the slow part. Later starts only launch the server.
 
 ### Manual start
 
@@ -126,289 +147,226 @@ chmod +x run_server.sh
 python -m venv .venv
 # Windows: .venv\Scripts\python -m pip install -r requirements.txt
 # Linux:   .venv/bin/python -m pip install -r requirements.txt
-.venv/Scripts/python -m code_archaeologist serve --host 127.0.0.1 --port 8765 --open
+.venv/bin/python -m code_archaeologist serve --host 127.0.0.1 --port 8765 --open
 ```
 
-Then open **http://127.0.0.1:8765**, paste the path of any local project folder into the top bar and press **Analyze project**.
+Open **http://127.0.0.1:8765**, paste the path of a local project folder and press **Analyze**. The empty state also offers a button that analyzes the bundled demo project.
 
-### What "portable" means here
+### Language and theme
 
-| Item | Where it lives |
+Use the **EN / ID** switch in the top bar and the moon or sun button for the theme. Both choices are remembered. You can also link straight to a language or theme: `http://127.0.0.1:8765/?lang=id&theme=dark`.
+
+### What "portable" means
+
+| Item | Location |
 | --- | --- |
 | Virtual environment | `.venv/` inside the project folder (git-ignored) |
-| SQLite database (projects, analyses, parse cache) | `data/archaeologist.db` inside the project folder |
-| Settings | `data/settings.json` inside the project folder |
-| Override data directory | Environment variable `CODE_ARCHAEOLOGIST_DATA` or `--data-dir` |
-| Frontend assets | Served locally from `code_archaeologist/web/` — no CDN, works offline |
-
-Copy or clone the repository anywhere, run the launcher, and everything (environment + data) stays inside that folder.
+| SQLite database (projects, analyses, parse cache) | `data/archaeologist.db` |
+| Settings | `data/settings.json` |
+| Other data directory | environment variable `CODE_ARCHAEOLOGIST_DATA` or `--data-dir` |
+| Frontend | served from `code_archaeologist/web/`, no CDN, works offline |
 
 ---
 
-## 🧰 Command Line Interface
+## Command line
 
 ```bash
-# Analyze a project and export every report format
+# Analyze a project and write every report format
 python -m code_archaeologist analyze /path/to/project --out-dir ./reports
 
-# Analyze without Git history, with a stricter dead-code threshold
+# Skip Git history and use a stricter dead code threshold
 python -m code_archaeologist analyze /path/to/project --no-git --dead-code-threshold 0.7
 
-# Export selected formats only
+# Only some formats
 python -m code_archaeologist analyze /path/to/project --out-dir ./reports --export json markdown html graph
 
 # Quick structural scan (no parsing, no database)
-python -m code_archaeologist scan /path/to/project
 python -m code_archaeologist scan /path/to/project --json
 
-# Start the local dashboard
+# Start the dashboard
 python -m code_archaeologist serve --host 127.0.0.1 --port 8765 --open
 ```
 
-If the package is installed with `pip install -e .`, the same commands are available as `archaeologist analyze|scan|serve`.
-
-### Sample output (`samples/demo_shop`)
-
-```text
-Code Archaeologist v1.0.0 — analysis 5f97fb98c1574333b4dd2d46860809bc
-Project : demo_shop (…/samples/demo_shop)
-Duration: 0.03s    DNA: dna-348138b42df1d76a
---------------------------------------------------------------
-Files               : 13 total, 11 source/test, 11 parsed
-Lines of code       : 339
-Symbols             : 7 classes, 12 functions, 16 methods
-Dependencies        : 19 file edges, 26 symbol edges, 2 external
-Circular groups     : 1 (files involved: 2)
-Dead code candidates: 10 (likely 1, possible 9)
-Complexity          : avg 1.75, max 9, high (>10) 0
-Architecture        : Layered Architecture (heuristic confidence 0.72)
-Health (heuristic)  : 72.7/100 (B)
-```
+After `pip install -e .` the same commands are available as `archaeologist analyze|scan|serve`.
 
 ---
 
-## 🔌 REST API
+## REST API
 
-The API is served on the same local port as the dashboard. Interactive docs: **http://127.0.0.1:8765/api/docs**.
+The API runs on the same port as the dashboard. Interactive docs: **http://127.0.0.1:8765/api/docs**.
 
 | Method | Endpoint | Purpose |
 | --- | --- | --- |
-| `GET` | `/api/health` | Tool version, data dir, `local_only: true`, `external_calls: "none"` |
-| `GET` | `/api/projects` | Registered projects with latest analysis summaries |
-| `POST` | `/api/projects` | Register a project folder (path validated) |
-| `GET` | `/api/projects/{id}` | Project details |
-| `DELETE` | `/api/projects/{id}` | Remove database record only — project files are never touched |
-| `GET` | `/api/projects/{id}/analyses` | Analysis history (capped at 20 per project) |
-| `POST` | `/api/projects/{id}/analyze` | Start a background analysis job (per-run option overrides allowed) |
-| `GET` | `/api/jobs` · `/api/jobs/{job_id}` | Job list / job status and progress |
+| `GET` | `/api/health` | Version, data directory, `local_only: true`, `external_calls: "none"` |
+| `GET` / `POST` | `/api/projects` | List projects / register a project folder (path validated) |
+| `GET` / `DELETE` | `/api/projects/{id}` | Project details / remove the database record (project files are never touched) |
+| `GET` | `/api/projects/{id}/analyses` | Analysis history (up to 20 per project) |
+| `POST` | `/api/projects/{id}/analyze` | Start a background analysis job |
+| `GET` | `/api/jobs`, `/api/jobs/{job_id}` | Job list, job status and progress |
 | `POST` | `/api/jobs/{job_id}/cancel` | Request cancellation |
-| `GET` | `/api/projects/{id}/analysis` | Latest full analysis result |
-| `GET` | `/api/projects/{id}/analyses/{analysis_id}` | A specific analysis |
-| `GET` | `/api/projects/{id}/section/{name}` | Single section: `summary`, `architecture`, `deadcode`, `complexity`, `dna`, `health`, `git`, `dependencies`, `documentation`, `warnings` |
-| `GET` | `/api/projects/{id}/graph` | Graph data (`level=file\|symbol`, `max_nodes`, `cluster=none\|auto\|module`, `only_cycles`) |
-| `GET` | `/api/projects/{id}/file?path=…` | File content, symbols, imports and dependency edges (path-traversal protected) |
-| `GET` | `/api/projects/{id}/search?q=…` | Search symbols and files (`kind`, `limit`) |
-| `POST` | `/api/projects/{id}/impact` | Change impact prediction for a list of files |
-| `POST` | `/api/dna/compare` | Compare two stored analyses (DNA similarity + changed features) |
-| `GET` | `/api/projects/{id}/export?format=…` | Export: `json`, `csv`, `symbols-csv`, `deadcode-csv`, `complexity-csv`, `markdown`, `html`, `docs-markdown`, `docs-html`, `architecture-markdown`, `graph` |
-| `GET` / `PUT` / `POST …/reset` | `/api/settings` | Read, validate and persist analysis defaults |
-| `GET` / `POST` | `/api/cache` · `/api/cache/clear` | Parse cache statistics / clear cache |
+| `GET` | `/api/projects/{id}/analysis` | Latest full analysis |
+| `GET` | `/api/projects/{id}/section/{name}` | One section: `summary`, `architecture`, `deadcode`, `complexity`, `dna`, `health`, `git`, `dependencies`, `documentation`, `warnings` |
+| `GET` | `/api/projects/{id}/graph` | Graph data (`level=file or symbol`, `max_nodes`, `cluster`, `only_cycles`) |
+| `GET` | `/api/projects/{id}/file?path=...` | File content, symbols, imports and edges (path traversal protected) |
+| `GET` | `/api/projects/{id}/search?q=...` | Search symbols and files |
+| `POST` | `/api/projects/{id}/impact` | Change impact for a list of files |
+| `POST` | `/api/dna/compare` | Compare two stored analyses |
+| `GET` | `/api/projects/{id}/export?format=...` | `json`, `csv`, `symbols-csv`, `deadcode-csv`, `complexity-csv`, `markdown`, `html`, `docs-markdown`, `docs-html`, `architecture-markdown`, `graph` |
+| `GET` / `PUT` / `POST .../reset` | `/api/settings` | Read, validate and save analysis defaults |
+| `GET` / `POST` | `/api/cache`, `/api/cache/clear` | Parse cache statistics, clear cache |
 
 ---
 
-## 🔬 Analysis Engine
+## Analysis engine
 
 | Module | Responsibility |
 | --- | --- |
-| **Structural Scanner** (`scanner.py`) | Recursive directory walk, file classification (source, test, config, docs, assets, build, manifest, generated, other), configurable exclusions (`node_modules`, `.git`, `build`, `dist`, virtualenvs, lock files, minified bundles…), binary/generated/large-file detection, symlink-escape protection, file/byte budgets |
-| **Source Parsers** (`parsers/`) | Python via `ast` (classes, functions, methods, variables, decorators, bases, calls, references, imports, `__all__`, docstrings, complexity, Halstead MI, nesting, dynamic/reflection refs, `__main__` guard). JavaScript, TypeScript, Go, Rust, Java via tree-sitter grammars. Thread-local parsers; malformed files never crash analysis |
-| **Dependency Intelligence** (`analysis/dependencies.py`) | File→file imports (relative + absolute resolution), symbol graph with inheritance and call edges, strongly-connected-component cycle groups, dependency depth and longest chain, coupled components, external dependencies, unresolved relative import counter |
-| **Dead Code Discovery** (`analysis/deadcode.py`) | Scores unused functions, methods, classes, variables, Python imports and unreferenced modules. Protects entry points, `main` guards, decorators (routes, tasks, fixtures, hooks…), framework base classes, `__all__`, package `__init__` re-exports, dynamic imports, `getattr` names and registry calls. Dynamic features lower confidence; every finding lists reasons and evidence |
-| **Complexity** (`analysis/complexity.py`) | Cyclomatic complexity per function/method (Python + tree-sitter languages), distribution buckets, top complex symbols, maintainability index (Python only, documented), per-file aggregation |
-| **Architecture Reconstruction** (`analysis/architecture.py`) | Scores seven pattern hypotheses from directories, file names, import directions, framework markers and manifests; assigns layers; builds module graph; explicitly marked `is_inference: true` with notes |
-| **Codebase DNA** (`analysis/dna.py`) | 37 ordered features (file distribution, module structure, dependency density, complexity, architecture scores, documentation coverage) hashed into `dna-<16 hex>`; cosine similarity comparison of scaled feature vectors |
-| **Architectural Health** (`analysis/health.py`) | Seven metrics (coupling, cohesion, circular dependencies, complexity, modularity, maintainability, documentation) with configurable weights, formula and detail per metric, plus the disclaimer that it is **not an industry standard** |
-| **Change Impact** (`analysis/impact.py`) | Reverse traversal over imports/dynamic edges, plus inheritance, callers and inferred callers; depth, confidence, kinds, explanations, impact sub-graph |
-| **Git Archaeology** (`analysis/git_history.py`) | Read-only GitPython access, per-commit file changes, source/module added/deleted/modified, structural snapshots at limited commits (caps: 800 files, 128 KB per file, 8 MB total per snapshot), metric deltas, evolution series, structural flags |
-| **Documentation Archaeologist** (`analysis/documentation.py`) | Project overview, module/class/function docs with signatures and source locations, dependency notes, architecture overview, technical debt summary. Markdown + HTML |
+| Structural scanner (`scanner.py`) | Directory walk, file classification, exclusions, binary and generated file detection, symlink escape protection, file and byte budgets |
+| Parsers (`parsers/`) | Python through `ast`; JavaScript, TypeScript, Go, Rust and Java through tree-sitter. Malformed files never stop the analysis |
+| Dependencies (`analysis/dependencies.py`) | File imports, symbol graph with inheritance and calls, cycle groups, depth, coupled components, external dependencies |
+| Dead code (`analysis/deadcode.py`) | Scores unused functions, methods, classes, variables, imports and modules, with protection for entry points, decorators, frameworks, `__all__` and dynamic lookups |
+| Complexity (`analysis/complexity.py`) | Cyclomatic complexity, distribution, top symbols, maintainability index for Python, per-file totals |
+| Architecture (`analysis/architecture.py`) | Scores seven patterns from folders, names, import direction, framework markers and manifests. Always marked as an inference |
+| Codebase DNA (`analysis/dna.py`) | 37 structural features hashed into `dna-<16 hex>`, with cosine similarity for comparisons |
+| Health (`analysis/health.py`) | Seven weighted metrics with formula and detail, plus a clear note that it is not an industry standard |
+| Change impact (`analysis/impact.py`) | Reverse traversal over imports, inheritance and calls, with depth, confidence and explanation |
+| Git history (`analysis/git_history.py`) | Read-only GitPython access, per-commit changes, capped structural snapshots, flags |
+| Documentation (`analysis/documentation.py`) | Project, module, class and function docs, dependency and architecture notes, Markdown and HTML |
 
-### Graph Visualisation
+### Dashboard
 
-The dependency graph is rendered by a small in-house canvas force-directed renderer (`web/static/app.js`) — **no CDN, no external JS, fully offline**, compatible with the strict CSP (`script-src 'self'`). Large graphs stay usable through module clustering, max-node limits (default 300, max 3000), cycle-only filtering, search highlight and progressive "load more nodes".
+The dashboard is plain HTML, CSS and JavaScript with no framework and no CDN, so it works offline and under a strict Content Security Policy (`script-src 'self'`). The graph renderer (`web/static/app.js`, class `GraphView`) is written in-house on canvas. Charts follow one validated, colour-blind-checked palette in both themes, and every value that appears in a chart is also reachable through a tooltip, a table view or a direct label.
 
 ---
 
-## 📦 Export System
+## Exports
 
 | Format | Contents |
 | --- | --- |
-| `json` | Full envelope: `tool`, `tool_version`, `export_kind`, `exported_at`, `project`, `settings`, complete `result` |
-| `csv` / `symbols-csv` / `deadcode-csv` / `complexity-csv` | Files & metrics, symbol inventory, dead-code findings, per-file complexity |
-| `markdown` | Human-readable analysis report (summary, health, architecture, dependencies, dead code, complexity, Git, limitations) |
-| `html` | Self-contained styled report (no external assets) |
-| `docs-markdown` / `docs-html` | Generated technical documentation |
-| `architecture-markdown` | Architecture documentation with inference disclaimer |
+| `json` | Full envelope with tool, version, export kind, timestamp, project, settings and the complete result |
+| `csv`, `symbols-csv`, `deadcode-csv`, `complexity-csv` | Files and metrics, symbols, dead code findings, per-file complexity |
+| `markdown` | Readable analysis report |
+| `html` | Self-contained styled report (light and dark, printable) |
+| `docs-markdown`, `docs-html` | Generated technical documentation |
+| `architecture-markdown` | Architecture documentation with the inference note |
 | `graph` | Graph JSON in the same shape as `/api/projects/{id}/graph` |
-
-Every export carries the tool version, generation timestamp, project identifier and the analysis settings snapshot.
 
 ---
 
-## 🏗️ Project Structure
+## Project structure
 
 ```text
 code-archaeologist/
-├── code_archaeologist/
-│   ├── __init__.py            # TOOL_NAME, __version__
-│   ├── __main__.py            # python -m code_archaeologist
-│   ├── cli.py                 # analyze | scan | serve
-│   ├── config.py              # defaults, exclude patterns, health weights, settings store
-│   ├── models.py              # Pydantic models shared across the app
-│   ├── scanner.py             # structural scanner
-│   ├── exporters.py           # JSON / CSV / Markdown / HTML / docs / graph exporters
-│   ├── logging_utils.py
-│   ├── parsers/               # base.py, python_parser.py (ast), treesitter_parser.py
-│   ├── analysis/              # pipeline.py, dependencies.py, deadcode.py, complexity.py,
-│   │                          # architecture.py, dna.py, health.py, impact.py,
-│   │                          # git_history.py, documentation.py, layers.py
-│   ├── storage/db.py          # SQLAlchemy models + SQLite (projects, analyses, parse cache)
-│   ├── api/                   # app.py (FastAPI factory + routes), jobs.py (background jobs)
-│   └── web/                   # index.html, static/app.js, static/style.css, templates/
-├── samples/demo_shop/         # fixture project with known, intentional findings
-├── tests/                     # pytest suite (99 tests)
-├── docs/                      # README screenshots
-├── requirements.txt           # pinned runtime dependencies
-├── requirements-dev.txt       # runtime + pytest/httpx
-├── run_server.bat             # portable launcher (Windows)
-├── run_server.sh              # portable launcher (Linux / macOS / Termux)
-├── pyproject.toml
-└── LICENSE (MIT)
+  code_archaeologist/
+    __init__.py, __main__.py, cli.py, config.py, models.py
+    scanner.py, exporters.py, logging_utils.py
+    parsers/          base.py, python_parser.py, treesitter_parser.py
+    analysis/         pipeline, dependencies, deadcode, complexity, architecture,
+                      dna, health, impact, git_history, documentation, layers
+    storage/db.py     SQLAlchemy + SQLite (projects, analyses, parse cache)
+    api/              app.py (FastAPI), jobs.py (background jobs)
+    web/
+      index.html
+      static/         app.js, i18n.js (English + Indonesian), boot.js, style.css, favicon.svg
+      templates/      HTML report template and style
+  samples/demo_shop/  fixture project with known findings
+  tests/              pytest suite
+  docs/               README screenshots
+  requirements.txt                  pinned runtime dependencies
+  requirements-termux.txt           Termux dependencies
+  requirements-termux-treesitter.txt  optional grammars for Termux
+  requirements-dev.txt              runtime + pytest and httpx
+  run_server.bat                    launcher for Windows
+  run_server.sh                     launcher for Linux, macOS and Termux
+  LICENSE, LICENSE.id.md
 ```
 
 ---
 
-## 🧪 Testing
+## Testing
 
 ```bash
 python -m pip install -r requirements-dev.txt
 python -m pytest
 ```
 
-**Result on the development machine** (Windows 11, Python 3.13.17): **96 passed, 3 skipped** (99 collected). The 3 skipped tests depend on platform features that the OS refused during the run (file symlinks / chmod-based read blocking on Windows); they are re-enabled automatically on platforms that enforce them.
-
-| Test file | Covers |
-| --- | --- |
-| `test_scanner.py` | Classification, default & custom exclusions, binary/generated/large detection, file limits, symlink escape, read-only behaviour |
-| `test_parsers.py` | Python AST extraction, malformed Python, dynamic features, fallback imports, JavaScript/TypeScript/Go/Rust/Java extraction, malformed source tolerance, determinism |
-| `test_dependencies.py` | File edges, cycle groups, acyclic depth, external dependencies, symbol inheritance/call edges, unresolved relative imports, demo fixture facts |
-| `test_deadcode.py` | Unused function/import detection, entry points / decorators / exports protection, dynamic-feature confidence penalty, module-level checks, threshold behaviour, evidence requirements |
-| `test_architecture.py` | Layered inference on the demo, bounded & sorted scores, MVC / Plugin / Microservices signals, unclear inference for empty projects |
-| `test_dna_health_impact.py` | Fingerprint stability, structural change detection, comparison, health metric structure, weighted average, custom weights, zero-weight fallback, impact explanations, depth limits |
-| `test_git_history.py` | Non-Git projects, commit evolution, snapshots, metric deltas, structural flags, commit/snapshot limits, read-only Git access |
-| `test_storage.py` | Project registration, analysis round-trip, history cap, deletion, parse-cache round-trip and invalidation |
-| `test_exporters.py` | JSON envelope metadata, CSV datasets, Markdown/HTML reports, docs & architecture exports, graph modes, impact builder, DNA comparison |
-| `test_api.py` | Full API workflow: health, frontend assets, projects, jobs (progress/cancel/error), sections, graph modes, file explorer, search, impact, DNA compare, all exports, settings validation, cache |
-| `test_security.py` | Path traversal, absolute paths, symlink escapes, protected project paths, read-only pipeline guarantee, malformed/hostile files, CSP & security headers, no external frontend resources |
-| `test_performance.py` | 160-file synthetic repo analysis budget, incremental cache (1 changed file → 1 re-parse), cancellation, monotonic progress, resource limits, graph export limits |
+Result for 1.1.0 on Windows 10 with Python 3.13: **96 passed, 4 skipped**. The skipped tests need file symlinks or chmod-based read blocking, which Windows refused on that machine; they run on platforms that support them.
 
 ---
 
-## 🛡️ Security & Privacy
+## Security and privacy
 
-- **Local-first** — the server binds to `127.0.0.1` by default; there are no outbound calls, no telemetry, no CDN and no external fonts or scripts.
-- **No source upload** — nothing leaves your machine. The `/api/health` endpoint reports `external_calls: "none"`.
-- **No code execution** — scanned files are only parsed as text/AST. Nothing from the analyzed project is imported or executed.
-- **Read-only inspection** — the analyzer never writes to, renames or deletes project files. The test suite verifies project file hashes and mtimes before/after analysis, and there is no `.git` write path (GitPython is used read-only).
-- **Path traversal protection** — `/api/projects/{id}/file` rejects `..`, absolute paths and drive-qualified paths, and resolves symlinks to ensure the result stays inside the project root. Project registration refuses filesystem roots, the user's home directory and Windows system directories.
-- **Resource limits** — max file size (1 MB default), max files (20 000), parse byte budget (64 MB), graph node caps, Git snapshot caps, analysis history cap (20 per project), bounded job history.
-- **Safe malformed input** — binary files, invalid UTF-8, broken syntax and unreadable files are skipped or reported as warnings; they never crash the pipeline.
-- **Strict browser hardening** — `Content-Security-Policy: default-src 'self'; script-src 'self'; …`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy: no-referrer`, `Cache-Control: no-store`.
-- **AI integration** — none is included. If AI is added in the future it must be optional and explicitly configured; the health endpoint already reports `ai_integration: "not included"`.
-- **No authentication** — because the server is loopback-only. If you bind to another interface (not recommended), the CLI prints a warning; do that only on a trusted network.
+- **Local-first.** The server binds to `127.0.0.1`. No outbound calls, no telemetry, no CDN, no external fonts or scripts.
+- **No upload.** Nothing leaves your machine. `/api/health` reports `external_calls: "none"`.
+- **No code execution.** Scanned files are parsed as text or syntax trees and never imported or run.
+- **Read-only.** The analyzer never writes, renames or deletes project files, and Git is only read.
+- **Path traversal protection.** File endpoints reject `..`, absolute and drive paths, and resolve symlinks inside the project root. Registration refuses filesystem roots, the home directory itself and Windows system folders.
+- **Resource limits.** File size, file count, parse budget, graph nodes, Git snapshots and history are capped.
+- **Browser hardening.** Strict CSP, `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy: no-referrer`, `Cache-Control: no-store`.
+- **No AI integration.** The health endpoint reports `ai_integration: "not included"`.
+- **No login.** The server is loopback-only. If you bind to another interface, the CLI prints a warning; do that only on a trusted network.
 
 ---
 
-## ⚡ Performance
+## Performance
 
-Implemented optimisations:
+- Content-hash parse cache in SQLite: unchanged files are not parsed again.
+- Parallel parsing with thread-local parsers.
+- Background jobs with monotonic progress and cancellation.
+- Barnes-Hut force layout in the browser for graphs above 180 nodes.
 
-- **Incremental scanning via content hash** — every source file is SHA-256 hashed and looked up in the parse cache keyed by `(sha256, parser signature, language)`.
-- **Parse cache in SQLite** — unchanged files are not re-parsed; changing one file re-parses only that file.
-- **Parallel parsing** — thread pool with thread-local parsers (auto workers or `--workers N`).
-- **Background jobs with progress and cancellation** — analysis runs off the request thread; progress percentages are monotonic; cancellation is checked between stages and between parse results.
-- **Configurable limits** — see Security & Privacy.
-
-Measured on the development machine (Windows 11, Python 3.13, Git analysis disabled, synthetic single-package-style fixture generated by the test helper):
+Measured with version 1.0.0 on the development machine (Windows 11, Python 3.13, Git disabled). The analysis engine did not change in 1.1.0.
 
 | Workload | Time |
 | --- | --- |
-| `samples/demo_shop` (13 files, 339 LOC) | ~22–25 ms per run |
-| Synthetic 160-file repo, cold (no cache) | 0.58 s |
-| Synthetic 160-file repo, warm (160/160 files from cache) | 0.14 s – 0.18 s |
-| Synthetic 315-file repo, cold, no cache | 1.56 s |
+| `samples/demo_shop` (13 files, 339 LOC) | about 22 to 25 ms |
+| Synthetic 160-file repo, cold | 0.58 s |
+| Synthetic 160-file repo, warm (all from cache) | 0.14 to 0.18 s |
+| Synthetic 315-file repo, cold | 1.56 s |
 
-These numbers are a measurement of one fixture on one machine — not a general performance guarantee. Real repositories are dominated by file I/O, languages parsed and Git snapshot cost.
-
----
-
-## ⚠️ Limitations & Honesty
-
-Code Archaeologist is a static-analysis assistant. It is designed to produce **useful, explainable signals**, not absolute truth:
-
-- **Architecture detection is an inference.** Scores are heuristic values between 0 and 1, not probabilities; naming conventions that differ from common keywords reduce accuracy; a project can match several patterns at once.
-- **The Architectural Health Score is not an industry standard.** It uses the tool's own formulas and configurable weights, and the dashboard, reports and health section say so explicitly. Metrics that cannot be measured are excluded and the remaining weights are renormalised.
-- **Dead code findings are candidates, not verdicts.** Static analysis cannot see `getattr`/`setattr`, `globals()`, `eval`, dependency-injection containers, framework registries, declared entry points in manifests, or runtime-generated references. Every finding includes confidence, reasons and evidence for review.
-- **Unused import detection and maintainability index are Python-only.** Other languages still get symbol, import, call and complexity extraction via tree-sitter grammars with error recovery.
-- **Languages outside Python / JavaScript / TypeScript / Go / Rust / Java are classified and counted only** — they are not parsed into symbols.
-- **Change impact is static.** It follows reverse import edges, inheritance, direct calls and name-based call inference; runtime effects (reflection, DI, configuration, serialized data, database schemas) are not predicted.
-- **Git snapshots are capped** (last 12 commits by default, up to 60; 800 files / 128 KB per file / 8 MB per snapshot) and rename detection relies on Git's diff heuristics.
-- **Similarity in DNA comparison is cosine similarity (0–100%) of log-scaled feature vectors** — a heuristic structural similarity, not a semantic diff.
-- **Single-user, loopback-only server.** There is no authentication, no multi-user mode and no remote collaboration.
-- **AI features are not integrated.**
-- **Frontend verification** was done in a local Chromium session on Windows against the bundled sample (all ten tabs rendered, graph node selection, impact from a node, explorer file view, no console errors). Other browsers and very large graphs (thousands of nodes) were not manually tested in the browser.
+These are measurements of fixtures on one machine, not a guarantee.
 
 ---
 
-## 📜 Credits
+## Limitations
 
-### Built By
+- **Architecture detection is an inference.** Scores are heuristics between 0 and 1, not probabilities.
+- **The health score is not an industry standard.** It uses this tool's own formulas and configurable weights.
+- **Dead code findings are candidates.** Static analysis cannot see `getattr`, `eval`, dependency injection, framework registries or runtime-generated references. Review the evidence before deleting anything.
+- **Unused imports and the maintainability index are Python-only.**
+- **Languages other than Python, JavaScript, TypeScript, Go, Rust and Java are counted, not parsed.**
+- **Change impact is static** and does not predict runtime effects.
+- **Git snapshots are capped** (12 commits by default, up to 60).
+- **Indonesian translation of analysis text** covers the notes, reasons and explanations the engine produces today. Code identifiers, file paths and Python error messages stay as they are.
+- **Termux** support depends on the packages available for your device. If a dependency fails to build, please open an issue with the error output.
+- **Single user, loopback only.** No authentication and no multi-user mode.
+
+---
+
+## Credits
 
 <p align="center">
-<b>🔷 ZetaGo-Aurum</b><br>
-<i>Under the ALEOCROPHIC Brand</i>
+<b>Built by ZetaGo-Aurum</b><br>
+<i>under the ALEOCROPHIC brand</i>
 </p>
 
-### Built With
-
-- [FastAPI](https://fastapi.tiangolo.com/) + [Uvicorn](https://www.uvicorn.org/) — REST API and local server
-- [tree-sitter](https://tree-sitter.github.io/tree-sitter/) grammars — JavaScript, TypeScript, Go, Rust, Java parsing
-- Python `ast` — Python parsing and metrics
-- [NetworkX](https://networkx.org/) — graph algorithms (cycles, depth)
-- [SQLAlchemy](https://www.sqlalchemy.org/) + SQLite — local storage and parse cache
-- [Pydantic](https://docs.pydantic.dev/) — data models and validation
-- [GitPython](https://gitpython.readthedocs.io/) — read-only Git history access
-- [Jinja2](https://jinja.palletsprojects.com/) + [Markdown](https://python-markdown.github.io/) — report rendering
-- Vanilla HTML5 / CSS3 / JavaScript — dashboard and canvas dependency graph (no frontend framework)
+Built with [FastAPI](https://fastapi.tiangolo.com/) and [Uvicorn](https://www.uvicorn.org/), [tree-sitter](https://tree-sitter.github.io/tree-sitter/), Python `ast`, [NetworkX](https://networkx.org/), [SQLAlchemy](https://www.sqlalchemy.org/) with SQLite, [Pydantic](https://docs.pydantic.dev/), [GitPython](https://gitpython.readthedocs.io/), [Jinja2](https://jinja.palletsprojects.com/) and [Markdown](https://python-markdown.github.io/). The dashboard is vanilla HTML, CSS and JavaScript.
 
 ---
 
-## 💸 Support & Community
+## Support and community
 
-If you find this project useful and want to support its ongoing development, feel free to support on Trakteer or join the developer community:
+If Code Archaeologist helps you, you can support development on Trakteer or join the community:
 
 <div align="center">
-  <a href="https://trakteer.id/Aleocrophic/tip" target="_blank"><img src="https://img.shields.io/badge/☕%20Trakteer-Support%20the%20Developer-ff5e5b?style=for-the-badge" alt="Trakteer"></a>
-  <a href="https://chat.whatsapp.com/KwTSsF7t5868ERksMPamyQ" target="_blank"><img src="https://img.shields.io/badge/💬%20WhatsApp-Join%20Community-25D366?style=for-the-badge" alt="WhatsApp Community"></a>
+  <a href="https://trakteer.id/Aleocrophic/tip" target="_blank"><img src="https://img.shields.io/badge/Trakteer-Support%20the%20developer-ff5e5b?style=for-the-badge" alt="Trakteer"></a>
+  <a href="https://chat.whatsapp.com/KwTSsF7t5868ERksMPamyQ" target="_blank"><img src="https://img.shields.io/badge/WhatsApp-Join%20the%20community-25D366?style=for-the-badge" alt="WhatsApp community"></a>
 </div>
 
 ---
 
-## 📄 License
+## License
 
-Licensed under the [MIT License](./LICENSE).
+Released under the [MIT License](./LICENSE). Copyright (c) 2026 ZetaGo-Aurum (ALEOCROPHIC). An Indonesian translation is available in [LICENSE.id.md](./LICENSE.id.md); the English text is the binding version.
 
----
-
-<p align="center">
-<b>⭐ If you find Code Archaeologist useful, please star the repository! ⭐</b>
-</p>
+<p align="center"><b>If Code Archaeologist is useful to you, a star on the repository helps.</b></p>

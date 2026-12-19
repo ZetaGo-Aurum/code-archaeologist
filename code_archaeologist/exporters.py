@@ -155,7 +155,7 @@ def export_markdown_report(result: AnalysisResult) -> str:
     summary = result.summary
     lines: list[str] = []
     add = lines.append
-    add(f"# {result.project_name} — Code Archaeology Report")
+    add(f"# {result.project_name}: Code Archaeology Report")
     add("")
     add(f"- **Tool:** {TOOL_NAME} v{result.tool_version or __version__}")
     add(f"- **Report generated:** {_now_iso()}")
@@ -229,7 +229,7 @@ def export_markdown_report(result: AnalysisResult) -> str:
     add("")
     counts = result.dead_code.counts
     add(
-        f"{counts.get('total', 0)} finding(s) — {counts.get('likely', 0)} likely, {counts.get('possible', 0)} possible, "
+        f"{counts.get('total', 0)} finding(s): {counts.get('likely', 0)} likely, {counts.get('possible', 0)} possible, "
         f"{counts.get('review', 0)} for review. Dynamic signals: {'; '.join(result.dead_code.dynamic_signals) or 'none detected'}."
     )
     add("")
@@ -256,7 +256,7 @@ def export_markdown_report(result: AnalysisResult) -> str:
         f"average out-degree {graph.metrics.avg_out_degree}, maximum dependency depth {graph.metrics.max_depth}."
     )
     if graph.metrics.longest_chain:
-        add("- Longest chain: `" + " → ".join(graph.metrics.longest_chain) + "`")
+        add("- Longest chain: `" + " -> ".join(graph.metrics.longest_chain) + "`")
     file_cycles = [c for c in result.dependencies.cycles if c.level == "file"]
     class_cycles = [c for c in result.dependencies.cycles if c.level == "class"]
     if file_cycles:
@@ -323,7 +323,7 @@ def _render_html(title: str, body_html: str, result: AnalysisResult) -> str:
 
 def export_html_report(result: AnalysisResult) -> str:
     body = _markdown_to_html(export_markdown_report(result))
-    return _render_html(f"{result.project_name} — Code Archaeology Report", body, result)
+    return _render_html(f"{result.project_name}: Code Archaeology Report", body, result)
 
 
 def export_docs_markdown(result: AnalysisResult) -> str:
@@ -332,7 +332,7 @@ def export_docs_markdown(result: AnalysisResult) -> str:
 
 def export_docs_html(result: AnalysisResult) -> str:
     body = _markdown_to_html(generate_markdown_documentation(result))
-    return _render_html(f"{result.project_name} — Technical Documentation", body, result)
+    return _render_html(f"{result.project_name}: Technical Documentation", body, result)
 
 
 def export_architecture_markdown(result: AnalysisResult) -> str:

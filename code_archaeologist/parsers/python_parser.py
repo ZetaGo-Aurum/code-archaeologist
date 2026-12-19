@@ -242,7 +242,7 @@ class _ModuleVisitor:
     ) -> SymbolInfo:
         docstring = ast.get_docstring(node, clean=True)
         if docstring and len(docstring) > DOCSTRING_LIMIT:
-            docstring = docstring[:DOCSTRING_LIMIT] + "…"
+            docstring = docstring[:DOCSTRING_LIMIT] + "..."
         decorators = [d for d in (_unparse(dec) for dec in node.decorator_list) if d]
         calls, refs, attrs, volume = self._scope_details(node)
         # Names used in annotations, decorators and defaults are references too.
@@ -296,7 +296,7 @@ class _ModuleVisitor:
     def parse_class(self, node: ast.ClassDef, outer_qualname: str | None = None) -> SymbolInfo:
         docstring = ast.get_docstring(node, clean=True)
         if docstring and len(docstring) > DOCSTRING_LIMIT:
-            docstring = docstring[:DOCSTRING_LIMIT] + "…"
+            docstring = docstring[:DOCSTRING_LIMIT] + "..."
         decorators = [d for d in (_unparse(dec) for dec in node.decorator_list) if d]
         bases = [b for b in (_unparse(base, 160) for base in node.bases) if b]
         qualname = f"{outer_qualname}.{node.name}" if outer_qualname else node.name
@@ -475,7 +475,7 @@ class PythonParser(ParserBase):
 
         result.docstring = ast.get_docstring(tree, clean=True)
         if result.docstring and len(result.docstring) > DOCSTRING_LIMIT:
-            result.docstring = result.docstring[:DOCSTRING_LIMIT] + "…"
+            result.docstring = result.docstring[:DOCSTRING_LIMIT] + "..."
         result.symbols = visitor.symbols
         result.imports = visitor.imports
         result.dynamic_refs = visitor.dynamic_refs

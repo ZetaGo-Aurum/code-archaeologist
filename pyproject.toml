@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "code-archaeologist"
-version = "1.0.0"
+version = "1.1.0"
 description = "Intelligent codebase archaeology and architecture intelligence platform"
 readme = "README.md"
 requires-python = ">=3.12"
@@ -21,6 +21,9 @@ classifiers = [
     "Programming Language :: Python :: 3.13",
     "Topic :: Software Development :: Quality Assurance",
     "Topic :: Software Development :: Documentation",
+    "Natural Language :: English",
+    "Natural Language :: Indonesian",
+    "Operating System :: OS Independent",
 ]
 dependencies = [
     "fastapi>=0.110",

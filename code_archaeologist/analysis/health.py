@@ -148,7 +148,7 @@ def analyze_health(
                 key="coupling", label=HEALTH_METRIC_LABELS["coupling"], weight=weight_cfg["coupling"],
                 score=round(score, 1), measured=True,
                 raw={"avg_degree": round(avg_degree, 3), "p90_degree": round(p90_degree, 3), "max_degree": float(max_degree)},
-                formula="100 − 7 × mean(fan_in + fan_out) per source file, clamped to 0–100",
+                formula="100 - 7 * mean(fan_in + fan_out) per source file, clamped to 0-100",
                 detail=detail,
             )
         )
@@ -174,7 +174,7 @@ def analyze_health(
                 key="cohesion", label=HEALTH_METRIC_LABELS["cohesion"], weight=weight_cfg["cohesion"],
                 score=round(100.0 * mean_cohesion, 1), measured=True,
                 raw={"mean_cohesion": round(mean_cohesion, 3), "classes_measured": float(len(cohesion_scores))},
-                formula="Mean of (1 / connected method components) per class (LCOM4-style), × 100",
+                formula="Mean of (1 / connected method components) per class (LCOM4-style), * 100",
                 detail=(
                     f"{len(cohesion_scores)} class(es) with 2+ methods were measured; mean cohesion ratio is {mean_cohesion:.2f}. "
                     + ("Least cohesive: " + ", ".join(f"{k.split('::')[-1]} ({v:.2f})" for k, v in low) + "." if low else "")
@@ -212,7 +212,7 @@ def analyze_health(
                 key="circular", label=HEALTH_METRIC_LABELS["circular"], weight=weight_cfg["circular"],
                 score=round(score, 1), measured=True,
                 raw={"cycle_groups": float(cycle_groups), "cycle_files": float(cycle_files), "file_share": round(share, 4)},
-                formula="100 − 200 × share_of_files_in_cycles − 6 × cycle_groups, clamped to 0–100",
+                formula="100 - 200 * share_of_files_in_cycles - 6 * cycle_groups, clamped to 0-100",
                 detail=detail,
             )
         )
@@ -239,7 +239,7 @@ def analyze_health(
                 key="complexity", label=HEALTH_METRIC_LABELS["complexity"], weight=weight_cfg["complexity"],
                 score=round(score, 1), measured=True,
                 raw={"mean_complexity": mean_cc, "high_complexity_share": high_share, "callables": callables},
-                formula="105 − 8 × mean_complexity − 150 × share_of_functions_above_threshold, clamped to 0–100",
+                formula="105 - 8 * mean_complexity - 150 * share_of_functions_above_threshold, clamped to 0-100",
                 detail=detail,
             )
         )
@@ -286,7 +286,7 @@ def analyze_health(
                 key="modularity", label=HEALTH_METRIC_LABELS["modularity"], weight=weight_cfg["modularity"],
                 score=round(score, 1), measured=True,
                 raw={"modules": float(len(main_modules)), "god_file_share": round(god_share, 4)},
-                formula="Balance of non-test files across top-level modules (single module = 55) − 200 × share of files over 1000 LOC",
+                formula="Balance of non-test files across top-level modules (single module = 55) - 200 * share of files over 1000 LOC",
                 detail=detail,
             )
         )
@@ -307,7 +307,7 @@ def analyze_health(
                 key="maintainability", label=HEALTH_METRIC_LABELS["maintainability"], weight=weight_cfg["maintainability"],
                 score=round(_clamp(mean_mi), 1), measured=True,
                 raw={"mean_mi": mean_mi, "functions_measured": mi_measured},
-                formula="Mean maintainability index (0–100) over Python functions/methods (Oman & Hagemeister variant)",
+                formula="Mean maintainability index (0-100) over Python functions/methods (Oman & Hagemeister variant)",
                 detail=f"Mean maintainability index is {mean_mi:.1f} over {int(mi_measured)} Python function(s)/method(s).",
                 notes=["Maintainability index is only computed for Python; other languages are not included."],
             )
@@ -347,7 +347,7 @@ def analyze_health(
                 key="documentation", label=HEALTH_METRIC_LABELS["documentation"], weight=weight_cfg["documentation"],
                 score=round(score, 1), measured=True,
                 raw={"doc_ratio": round(doc_ratio or 0.0, 3), "has_readme": 1.0 if has_readme else 0.0, "comment_ratio": round(comment_ratio, 4)},
-                formula="70 × docstring ratio (Python) + 15 × README present + 15 × min(1, comment_ratio / 0.10)",
+                formula="70 * docstring ratio (Python) + 15 * README present + 15 * min(1, comment_ratio / 0.10)",
                 detail=detail,
                 notes=["Docstring coverage is only measured for Python classes/functions; other languages contribute through comments and README only."],
             )
@@ -371,7 +371,7 @@ def analyze_health(
         (m for m in metrics if m.measured and m.score < 60.0),
         key=lambda m: m.score,
     )
-    top_issues = [f"{m.label} scored {m.score:.0f}/100 — {m.detail}" for m in issues[:5]]
+    top_issues = [f"{m.label} scored {m.score:.0f}/100: {m.detail}" for m in issues[:5]]
 
     report = HealthReport(
         overall=overall,

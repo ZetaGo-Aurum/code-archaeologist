@@ -106,7 +106,7 @@ def test_markdown_and_html_reports(demo_result: Any) -> None:
 
 def test_documentation_and_architecture_exports(demo_result: Any) -> None:
     docs = ex.export_docs_markdown(demo_result)
-    assert "# demo_shop — Technical Documentation" in docs
+    assert "# demo_shop: Technical Documentation" in docs
     assert "OrderService" in docs
     assert "shopapp/services/order_service.py" in docs
     assert "## " in docs

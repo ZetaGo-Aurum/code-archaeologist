@@ -208,7 +208,7 @@ def predict_impact(
                 depth=depth,
                 kinds=kinds,
                 confidence=round(confidence, 3),
-                explanation="; ".join(explanations[:3]) + (" …" if len(explanations) > 3 else ""),
+                explanation="; ".join(explanations[:3]) + (" ..." if len(explanations) > 3 else ""),
                 via=via_chain.get(path, [path]),
                 symbols=sorted(set((caller_by_file.get(path, []) + subclass_by_file.get(path, []) + possible_caller_by_file.get(path, []))))[:12],
             )

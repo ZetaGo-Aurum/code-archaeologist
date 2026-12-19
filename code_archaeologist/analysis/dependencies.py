@@ -751,7 +751,7 @@ def _cycles_from_sccs(
                 level="file" if level == "file" else "class",  # type: ignore[arg-type]
                 nodes=cycle,
                 length=len(cycle),
-                explanation=" → ".join(labels + labels[:1]),
+                explanation=" -> ".join(labels + labels[:1]),
                 edges=edges,
             )
         )

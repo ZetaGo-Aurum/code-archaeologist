@@ -1,334 +1,407 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark">
-<title>Code Archaeologist — Codebase Archaeology &amp; Architecture Intelligence</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f4f0">
+<meta name="author" content="ZetaGo-Aurum">
+<title>Code Archaeologist</title>
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/static/style.css">
+<script src="/static/boot.js"></script>
 </head>
 <body>
-<div class="app">
-  <aside class="sidebar glass">
-    <div class="logo">
-      <div class="logo-mark">CA</div>
-      <div>
-        <div class="logo-title">Code Archaeologist</div>
-        <div class="logo-sub" id="versionLabel">local-first</div>
+<a class="skip" href="#content" data-i18n="a11y.skip">Skip to content</a>
+<div class="shell">
+  <aside class="side" id="side" aria-label="Sidebar">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="8" class="bm-bg"/>
+        <path d="M8 11h16M8 16h11M8 21h6" class="bm-line"/>
+        <circle cx="22" cy="21" r="2.6" class="bm-dot"/>
+      </svg>
+      <div class="brand-text">
+        <div class="brand-name">Code Archaeologist</div>
+        <div class="brand-ver" id="versionLabel">local</div>
       </div>
     </div>
-    <nav id="nav" aria-label="Main navigation">
-      <button class="nav-btn active" data-tab="overview"><span class="ico">◈</span> Overview</button>
-      <button class="nav-btn" data-tab="explorer"><span class="ico">▤</span> Project Explorer</button>
-      <button class="nav-btn" data-tab="graph"><span class="ico">◉</span> Dependency Graph</button>
-      <button class="nav-btn" data-tab="architecture"><span class="ico">▦</span> Architecture Map</button>
-      <button class="nav-btn" data-tab="deadcode"><span class="ico">◌</span> Dead Code <span class="badge hidden" id="navDeadBadge">0</span></button>
-      <button class="nav-btn" data-tab="complexity"><span class="ico">∿</span> Complexity</button>
-      <button class="nav-btn" data-tab="impact"><span class="ico">↯</span> Change Impact</button>
-      <button class="nav-btn" data-tab="git"><span class="ico">⏱</span> Git Archaeology</button>
-      <button class="nav-btn" data-tab="docs"><span class="ico">✎</span> Documentation</button>
-      <button class="nav-btn" data-tab="settings"><span class="ico">⚙</span> Settings</button>
+
+    <nav id="nav" class="nav" aria-label="Main">
+      <div class="nav-group">
+        <div class="nav-label" data-i18n="nav.group.read">Read the codebase</div>
+        <button class="nav-item active" data-tab="overview"><i data-icon="overview"></i><span data-i18n="tab.overview.title">Overview</span></button>
+        <button class="nav-item" data-tab="explorer"><i data-icon="explorer"></i><span data-i18n="tab.explorer.title">Explorer</span></button>
+        <button class="nav-item" data-tab="graph"><i data-icon="graph"></i><span data-i18n="tab.graph.title">Dependency graph</span></button>
+        <button class="nav-item" data-tab="architecture"><i data-icon="architecture"></i><span data-i18n="tab.architecture.title">Architecture</span></button>
+      </div>
+      <div class="nav-group">
+        <div class="nav-label" data-i18n="nav.group.quality">Quality</div>
+        <button class="nav-item" data-tab="deadcode"><i data-icon="deadcode"></i><span data-i18n="tab.deadcode.title">Dead code</span><span class="nav-count hidden" id="navDeadBadge">0</span></button>
+        <button class="nav-item" data-tab="complexity"><i data-icon="complexity"></i><span data-i18n="tab.complexity.title">Complexity</span></button>
+        <button class="nav-item" data-tab="impact"><i data-icon="impact"></i><span data-i18n="tab.impact.title">Change impact</span></button>
+      </div>
+      <div class="nav-group">
+        <div class="nav-label" data-i18n="nav.group.history">History and output</div>
+        <button class="nav-item" data-tab="git"><i data-icon="git"></i><span data-i18n="tab.git.title">Git history</span></button>
+        <button class="nav-item" data-tab="docs"><i data-icon="docs"></i><span data-i18n="tab.docs.title">Documentation</span></button>
+        <button class="nav-item" data-tab="settings"><i data-icon="settings"></i><span data-i18n="tab.settings.title">Settings</span></button>
+      </div>
     </nav>
-    <div class="sidebar-foot">
-      <div class="local-badge">LOCAL-FIRST · READ-ONLY</div>
-      <div class="muted small" id="dataDirLabel"></div>
+
+    <div class="side-foot">
+      <div class="local-pill"><span class="pulse" aria-hidden="true"></span><span data-i18n="side.local">Local only, read-only</span></div>
+      <div class="credit"><span data-i18n="credit.by">Built by</span> <b>ZetaGo-Aurum</b></div>
     </div>
   </aside>
+  <div class="scrim" id="scrim" hidden></div>
 
   <div class="main">
-    <header class="topbar glass">
-      <div class="project-picker">
-        <select id="projectSelect" title="Analyzed projects"></select>
-        <button id="deleteProjectBtn" class="btn ghost small" title="Remove the selected project from the database (project files are never touched)">✕</button>
+    <header class="top">
+      <div class="top-row">
+        <button class="icon-btn menu-btn" id="menuBtn" data-i18n-title="top.menu" title="Menu"><i data-icon="menu"></i></button>
+        <div class="project-picker">
+          <label class="sr-only" for="projectSelect" data-i18n="top.project">Project</label>
+          <select id="projectSelect"></select>
+          <button id="reanalyzeBtn" class="icon-btn" data-i18n-title="top.reanalyze" title="Re-analyze"><i data-icon="refresh"></i></button>
+          <button id="deleteProjectBtn" class="icon-btn" data-i18n-title="top.remove" title="Remove project record"><i data-icon="trash"></i></button>
+        </div>
+        <div class="top-spacer"></div>
+        <span id="healthChip" class="health-chip hidden"></span>
+        <div class="seg seg-sm" id="langSwitch" role="group" aria-label="Language">
+          <button data-lang="en">EN</button>
+          <button data-lang="id">ID</button>
+        </div>
+        <button class="icon-btn" id="themeBtn" data-i18n-title="top.theme" title="Theme"><i data-icon="moon" class="theme-moon"></i><i data-icon="sun" class="theme-sun"></i></button>
       </div>
-      <form id="addProjectForm" class="add-form" autocomplete="off">
-        <input id="projectPathInput" type="text" placeholder="Path to a project folder (e.g. C:\dev\my-app or /home/me/my-app)" spellcheck="false">
-        <button type="submit" class="btn primary" id="analyzeBtn">Analyze project</button>
+      <form id="addProjectForm" class="path-form" autocomplete="off">
+        <i data-icon="search" class="path-icon"></i>
+        <label class="sr-only" for="projectPathInput" data-i18n="top.path.label">Project folder path</label>
+        <input id="projectPathInput" type="text" spellcheck="false" data-i18n-ph="top.path.ph" placeholder="Project folder, for example C:\dev\my-app or ~/projects/my-app">
+        <button type="submit" class="btn primary" id="analyzeBtn" data-i18n="top.analyze">Analyze</button>
       </form>
-      <div class="topbar-status">
-        <button id="reanalyzeBtn" class="btn ghost small" title="Re-run the analysis on the selected project">Re-analyze</button>
-        <span id="healthChip" class="chip hidden"></span>
-      </div>
     </header>
 
-    <div id="jobBar" class="job-bar hidden">
-      <div class="job-info">
-        <span id="jobStage">analyzing</span>
-        <span id="jobMessage" class="muted"></span>
-      </div>
-      <div class="progress"><div id="jobProgress" class="progress-fill"></div></div>
-      <button id="cancelJobBtn" class="btn small danger">Cancel</button>
+    <div id="jobBar" class="job hidden" role="status" aria-live="polite">
+      <div class="job-text"><b id="jobStage">analyzing</b><span id="jobMessage"></span></div>
+      <div class="job-track"><div id="jobProgress" class="job-fill"></div></div>
+      <span id="jobPercent" class="job-pct">0%</span>
+      <button id="cancelJobBtn" class="btn ghost sm" data-i18n="job.cancel">Cancel</button>
     </div>
 
-    <main id="content" class="content">
-      <!-- ============================== OVERVIEW ============================== -->
+    <main id="content" class="content" tabindex="-1">
+      <div class="page-head">
+        <h1 id="pageTitle">Overview</h1>
+        <p id="pageDesc"></p>
+      </div>
+
+      <!-- OVERVIEW -->
       <section id="tab-overview" class="tab active">
-        <div class="empty-state" id="emptyState">
-          <h2>Examine a codebase like an archaeologist</h2>
-          <p>Enter the path of a local project folder in the box above and press <b>Analyze project</b>. The tool scans the folder (read-only), builds dependency graphs, finds circular dependencies and dead code candidates, infers the architecture, scores architectural health and fingerprints the codebase DNA.</p>
-          <p>Nothing is uploaded anywhere. Scanned code is never executed. Try a sample project from the repository: <code>samples/demo_shop</code>.</p>
+        <div class="empty" id="emptyState">
+          <div class="empty-art" aria-hidden="true">
+            <svg viewBox="0 0 120 64"><path d="M4 18h112M4 34h86M4 50h54" class="ea-line"/><circle cx="96" cy="50" r="6" class="ea-dot"/></svg>
+          </div>
+          <h2 id="emptyTitle" data-i18n="empty.title">Dig into a codebase</h2>
+          <p id="emptyBody" data-i18n="empty.body">Paste the path of a local project folder above and press Analyze. The folder is only read, never changed, and nothing leaves this machine.</p>
+          <ol class="steps" id="emptySteps">
+            <li><b>1</b><span data-i18n="empty.step1">Paste a folder path</span></li>
+            <li><b>2</b><span data-i18n="empty.step2">Wait a few seconds while it is scanned</span></li>
+            <li><b>3</b><span data-i18n="empty.step3">Explore graphs, dead code and impact</span></li>
+          </ol>
+          <button class="btn" id="demoBtn" data-i18n="empty.demo">Try the bundled demo project</button>
         </div>
-        <div id="overviewBody" class="hidden" style="display:flex;flex-direction:column;gap:16px">
-          <div class="cards" id="statCards"></div>
-          <div class="grid two">
-            <div class="panel glass">
-              <h3>Architectural health <span class="muted small" style="font-weight:400">— heuristic, not an industry standard</span></h3>
-              <div id="healthGauge"></div>
-              <ul class="issue-list" id="healthIssues"></ul>
-            </div>
-            <div class="panel glass">
-              <h3>Architecture inference</h3>
-              <div id="archMiniSummary" class="muted" style="font-size:12.5px;margin-bottom:10px"></div>
+
+        <div id="overviewBody" class="stack hidden">
+          <div class="kpis" id="statCards"></div>
+          <div class="grid g-2">
+            <article class="card">
+              <header class="card-head"><h3 data-i18n="ov.health">Architectural health</h3><span class="card-note" data-i18n="ov.health.note">Heuristic score, not an industry standard</span></header>
+              <div id="healthBlock"></div>
+            </article>
+            <article class="card">
+              <header class="card-head"><h3 data-i18n="ov.arch">Architecture inference</h3><span class="card-note" data-i18n="ov.arch.note">Best guess from structure and naming</span></header>
+              <p class="lede" id="archMiniSummary"></p>
               <div id="archBars"></div>
-            </div>
+            </article>
           </div>
-          <div class="grid two">
-            <div class="panel glass">
-              <h3>Complexity distribution</h3>
+          <div class="grid g-2">
+            <article class="card">
+              <header class="card-head"><h3 data-i18n="ov.cx">Complexity distribution</h3><button class="link-btn" data-table-toggle="complexityBars" data-i18n="viz.table">Table</button></header>
               <div id="complexityBars"></div>
-              <div class="muted small" id="complexityNote" style="margin-top:10px"></div>
-            </div>
-            <div class="panel glass">
-              <h3>Languages</h3>
+              <p class="foot-note" id="complexityNote"></p>
+            </article>
+            <article class="card">
+              <header class="card-head"><h3 data-i18n="ov.lang">Languages</h3><button class="link-btn" data-table-toggle="langBars" data-i18n="viz.table">Table</button></header>
               <div id="langBars"></div>
-              <h3 style="margin-top:16px">File categories</h3>
+              <header class="card-head sub"><h3 data-i18n="ov.cat">File categories</h3><button class="link-btn" data-table-toggle="categoryBars" data-i18n="viz.table">Table</button></header>
               <div id="categoryBars"></div>
-            </div>
+            </article>
           </div>
-          <div class="panel glass">
-            <h3>Codebase DNA <span class="muted small" style="font-weight:400">— structural fingerprint</span></h3>
-            <div class="grid two" style="align-items:center">
+          <article class="card">
+            <header class="card-head"><h3 data-i18n="ov.dna">Codebase DNA</h3><span class="card-note" data-i18n="ov.dna.note">Structural fingerprint you can compare between versions</span></header>
+            <div class="dna">
               <div>
+                <div class="fingerprint" id="dnaPrint"></div>
                 <div class="kv" id="dnaKv"></div>
-                <div style="margin-top:10px" id="dnaTech"></div>
+                <div class="tags-row" id="dnaTech"></div>
               </div>
-              <div><canvas id="dnaRadar" class="chart" height="260"></canvas></div>
+              <div class="radar-wrap" id="dnaRadar"></div>
             </div>
-          </div>
-          <div class="panel glass" id="warningsPanel">
-            <h3>Warnings &amp; analysis notes</h3>
-            <div id="warningsList" class="muted small"></div>
-          </div>
+          </article>
+          <article class="card" id="warningsPanel">
+            <header class="card-head"><h3 data-i18n="ov.warn">Warnings and notes</h3></header>
+            <div id="warningsList"></div>
+          </article>
         </div>
       </section>
 
-      <!-- ============================== EXPLORER ============================== -->
+      <!-- EXPLORER -->
       <section id="tab-explorer" class="tab">
         <div class="explorer">
-          <aside class="panel glass explorer-left">
-            <input id="explorerSearch" type="text" placeholder="Search files, classes, functions…" autocomplete="off" spellcheck="false">
-            <div id="explorerResults" class="search-results hidden"></div>
-            <div id="fileTree" class="file-tree"></div>
+          <aside class="card explorer-tree">
+            <div class="field-icon"><i data-icon="search"></i><input id="explorerSearch" type="text" autocomplete="off" spellcheck="false" data-i18n-ph="ex.search" placeholder="Search files, classes, functions"></div>
+            <div id="explorerResults" class="hits hidden"></div>
+            <div id="fileTree" class="tree"></div>
           </aside>
-          <div class="panel glass explorer-right" id="fileDetail">
-            <div class="file-body"><div class="muted">Select a file from the tree to inspect its symbols, dependencies and source.</div></div>
-          </div>
+          <div class="card explorer-file" id="fileDetail"></div>
         </div>
       </section>
 
-      <!-- =============================== GRAPH ================================ -->
+      <!-- GRAPH -->
       <section id="tab-graph" class="tab">
-        <div class="panel glass graph-toolbar">
-          <div class="seg" id="graphLevel">
-            <button data-level="file" class="active">Files</button>
-            <button data-level="symbol">Symbols</button>
+        <div class="toolbar">
+          <div class="seg" id="graphLevel" role="group">
+            <button data-level="file" class="active" data-i18n="g.files">Files</button>
+            <button data-level="symbol" data-i18n="g.symbols">Symbols</button>
           </div>
-          <input id="graphSearch" type="text" placeholder="Highlight nodes…" autocomplete="off" spellcheck="false">
-          <label class="check"><input type="checkbox" id="graphCyclesOnly"> Cycles only</label>
-          <label class="check"><input type="checkbox" id="graphCluster"> Cluster by module</label>
-          <button class="btn small" id="graphMoreBtn" title="Request a larger node budget from the server">Load more nodes</button>
-          <button class="btn small" id="graphFitBtn">Fit view</button>
-          <span id="graphMeta" class="muted small"></span>
+          <div class="field-icon grow"><i data-icon="search"></i><input id="graphSearch" type="text" autocomplete="off" spellcheck="false" data-i18n-ph="g.search" placeholder="Highlight nodes by name"></div>
+          <label class="switch"><input type="checkbox" id="graphCyclesOnly"><span></span><em data-i18n="g.cycles">Cycles only</em></label>
+          <label class="switch"><input type="checkbox" id="graphCluster"><span></span><em data-i18n="g.cluster">Group by module</em></label>
+          <button class="btn sm" id="graphMoreBtn" data-i18n="g.more">Load more nodes</button>
         </div>
-        <div class="graph-wrap glass">
-          <canvas id="graphCanvas"></canvas>
-          <div id="graphLegend" class="graph-legend"></div>
-          <div id="graphHover" class="graph-hover hidden"></div>
-          <div id="graphDetail" class="graph-detail glass hidden"></div>
-          <div class="graph-hint muted small">Drag to pan · Wheel to zoom · Click a node for details · Double-click background to fit</div>
+        <div class="graph-stage">
+          <canvas id="graphCanvas" aria-label="Dependency graph"></canvas>
+          <div class="graph-ctrl" role="toolbar">
+            <button class="icon-btn" data-gctl="in" data-i18n-title="g.zoomin" title="Zoom in"><i data-icon="plus"></i></button>
+            <button class="icon-btn" data-gctl="out" data-i18n-title="g.zoomout" title="Zoom out"><i data-icon="minus"></i></button>
+            <button class="icon-btn" data-gctl="fit" data-i18n-title="g.fit" title="Fit to screen"><i data-icon="fit"></i></button>
+            <button class="icon-btn" data-gctl="labels" data-i18n-title="g.labels" title="Labels"><i data-icon="text"></i></button>
+            <button class="icon-btn" data-gctl="pause" data-i18n-title="g.pause" title="Pause layout"><i data-icon="pause"></i></button>
+          </div>
+          <div id="graphLegend" class="legend floating"></div>
+          <div id="graphMeta" class="graph-meta"></div>
+          <div id="graphDetail" class="drawer hidden"></div>
+          <div class="graph-hint" data-i18n="g.hint">Drag to pan, scroll or pinch to zoom, tap a node for details</div>
         </div>
       </section>
 
-      <!-- ============================= ARCHITECTURE =========================== -->
+      <!-- ARCHITECTURE -->
       <section id="tab-architecture" class="tab">
-        <div class="panel glass">
-          <h3>Architecture inference <span class="muted small" style="font-weight:400">— an inference from structure and naming, not a fact</span></h3>
-          <div id="archSummary" style="font-size:13px;color:#d5dcf5;margin-bottom:14px"></div>
+        <article class="card">
+          <header class="card-head"><h3 data-i18n="ar.patterns">Pattern scores</h3><span class="card-note" data-i18n="ar.patterns.note">An inference, not a fact</span></header>
+          <p class="lede" id="archSummary"></p>
           <div id="patternList"></div>
+          <div id="patternEvidence"></div>
+        </article>
+        <article class="card">
+          <header class="card-head"><h3 data-i18n="ar.map">Component map</h3><span class="card-note" data-i18n="ar.map.note">Arrows are imports between top-level modules. Tap a module to search it.</span></header>
+          <div class="mini-stage"><canvas id="archCanvas"></canvas></div>
+          <div class="legend" id="archLegend"></div>
+        </article>
+        <div class="grid g-2">
+          <article class="card"><header class="card-head"><h3 data-i18n="ar.layers">Detected layers</h3></header><div id="layerList"></div></article>
+          <article class="card"><header class="card-head"><h3 data-i18n="ar.components">Components</h3></header><div id="componentTable"></div></article>
         </div>
-        <div class="grid two">
-          <div class="panel glass"><h3>Detected layers</h3><div id="layerList"></div></div>
-          <div class="panel glass"><h3>Components (top-level modules)</h3><div id="componentTable"></div></div>
-        </div>
-        <div class="panel glass">
-          <h3>Component dependency map</h3>
-          <canvas id="archCanvas" class="arch-canvas"></canvas>
-          <div class="muted small" style="margin-top:8px">Arrows show imports between top-level modules. Click a node to open its files in the explorer.</div>
-        </div>
-        <div class="panel glass"><h3>Limitations</h3><ul class="notes" id="archNotes"></ul></div>
+        <article class="card"><header class="card-head"><h3 data-i18n="common.limits">Limitations</h3></header><ul class="notes" id="archNotes"></ul></article>
       </section>
 
-      <!-- ============================== DEAD CODE ============================= -->
+      <!-- DEAD CODE -->
       <section id="tab-deadcode" class="tab">
-        <div class="panel glass">
-          <h3>Dead code candidates</h3>
-          <div id="deadSummary" class="muted" style="font-size:12.5px"></div>
-          <div id="deadSignals" style="margin-top:6px"></div>
+        <div class="kpis" id="deadKpis"></div>
+        <article class="card">
+          <header class="card-head"><h3 data-i18n="dc.findings">Findings</h3><span class="card-note" id="deadCount"></span></header>
+          <p class="lede" id="deadSummary"></p>
+          <div id="deadSignals" class="tags-row"></div>
           <div class="filters">
             <select id="deadTier">
-              <option value="">All tiers</option>
-              <option value="likely">Likely dead</option>
-              <option value="possible">Possibly dead</option>
-              <option value="review">Needs review</option>
+              <option value="" data-i18n="dc.tier.all">All tiers</option>
+              <option value="likely" data-i18n="tier.likely">Likely dead</option>
+              <option value="possible" data-i18n="tier.possible">Possibly dead</option>
+              <option value="review" data-i18n="tier.review">Needs review</option>
             </select>
             <select id="deadKind">
-              <option value="">All kinds</option>
-              <option value="function">Function</option>
-              <option value="method">Method</option>
-              <option value="class">Class</option>
-              <option value="variable">Variable</option>
-              <option value="import">Unused import</option>
-              <option value="module">Module</option>
+              <option value="" data-i18n="dc.kind.all">All kinds</option>
+              <option value="function" data-i18n="kind.function">Function</option>
+              <option value="method" data-i18n="kind.method">Method</option>
+              <option value="class" data-i18n="kind.class">Class</option>
+              <option value="variable" data-i18n="kind.variable">Variable</option>
+              <option value="import" data-i18n="kind.import">Unused import</option>
+              <option value="module" data-i18n="kind.module">Module</option>
             </select>
-            <label class="check"><input type="checkbox" id="deadAboveThreshold"> Above configured threshold only</label>
-            <span class="muted small" id="deadCount"></span>
+            <label class="switch"><input type="checkbox" id="deadAboveThreshold"><span></span><em data-i18n="dc.above">Above threshold only</em></label>
           </div>
           <div id="deadTable"></div>
-        </div>
-        <div class="panel glass"><h3>Why these scores? (limitations)</h3><ul class="notes" id="deadLimits"></ul></div>
+        </article>
+        <article class="card"><header class="card-head"><h3 data-i18n="dc.why">How to read these scores</h3></header><ul class="notes" id="deadLimits"></ul></article>
       </section>
 
-      <!-- ============================== COMPLEXITY ============================ -->
+      <!-- COMPLEXITY -->
       <section id="tab-complexity" class="tab">
-        <div class="cards" id="complexityCards"></div>
-        <div class="grid two">
-          <div class="panel glass"><h3>Distribution</h3><div id="complexityBarsFull"></div></div>
-          <div class="panel glass"><h3>Most complex functions</h3><div id="topComplex"></div></div>
+        <div class="kpis" id="complexityCards"></div>
+        <article class="card">
+          <header class="card-head"><h3 data-i18n="cx.scatter">Files: size against peak complexity</h3><span class="card-note" data-i18n="cx.scatter.note">Each dot is a file. Tap one to open it.</span></header>
+          <div id="cxScatter" class="scatter-wrap"></div>
+          <div class="legend" id="cxScatterLegend"></div>
+        </article>
+        <div class="grid g-2">
+          <article class="card"><header class="card-head"><h3 data-i18n="cx.dist">Distribution</h3><button class="link-btn" data-table-toggle="complexityBarsFull" data-i18n="viz.table">Table</button></header><div id="complexityBarsFull"></div></article>
+          <article class="card"><header class="card-head"><h3 data-i18n="cx.top">Most complex functions</h3></header><div id="topComplex"></div></article>
         </div>
-        <div class="panel glass">
-          <h3>Files</h3>
+        <article class="card">
+          <header class="card-head"><h3 data-i18n="cx.files">All files</h3></header>
           <div class="filters">
-            <input id="complexityFilter" type="text" placeholder="Filter files…" autocomplete="off" spellcheck="false">
+            <div class="field-icon grow"><i data-icon="search"></i><input id="complexityFilter" type="text" autocomplete="off" spellcheck="false" data-i18n-ph="cx.filter" placeholder="Filter files"></div>
             <select id="complexitySort">
-              <option value="max">Sort: max complexity</option>
-              <option value="sum">Sort: complexity sum</option>
-              <option value="loc">Sort: LOC</option>
-              <option value="mi">Sort: lowest maintainability index</option>
-              <option value="path">Sort: path</option>
+              <option value="max" data-i18n="cx.sort.max">Sort by max complexity</option>
+              <option value="sum" data-i18n="cx.sort.sum">Sort by complexity sum</option>
+              <option value="loc" data-i18n="cx.sort.loc">Sort by lines of code</option>
+              <option value="mi" data-i18n="cx.sort.mi">Sort by lowest maintainability</option>
+              <option value="path" data-i18n="cx.sort.path">Sort by path</option>
             </select>
           </div>
           <div id="complexityTable"></div>
-        </div>
-        <div class="panel glass"><h3>Notes</h3><ul class="notes" id="complexityNotes"></ul></div>
+        </article>
+        <article class="card"><header class="card-head"><h3 data-i18n="common.notes">Notes</h3></header><ul class="notes" id="complexityNotes"></ul></article>
       </section>
 
-      <!-- =============================== IMPACT =============================== -->
+      <!-- IMPACT -->
       <section id="tab-impact" class="tab">
-        <div class="panel glass">
-          <h3>Change impact prediction</h3>
-          <p class="muted small" style="margin-top:0">Select the source files you plan to change. Code Archaeologist walks the dependency graph backwards, follows inheritance and call edges and estimates which components may be affected — with depth, confidence and an explanation.</p>
-          <div class="impact-picker">
+        <article class="card">
+          <header class="card-head"><h3 data-i18n="im.pick">Files you plan to change</h3></header>
+          <div class="impact-pick">
             <select id="impactFileSelect"></select>
-            <button id="impactAddBtn" class="btn small">Add file</button>
-            <button id="impactRunBtn" class="btn primary">Predict impact</button>
+            <button id="impactAddBtn" class="btn" data-i18n="im.add">Add</button>
+            <button id="impactRunBtn" class="btn primary" data-i18n="im.run">Predict impact</button>
           </div>
           <div id="impactSelected" class="chips"></div>
-        </div>
-        <div id="impactResult" class="hidden" style="display:flex;flex-direction:column;gap:16px">
-          <div class="cards" id="impactCards"></div>
-          <div class="grid two">
-            <div class="panel glass"><h3>Impacted components</h3><div id="impactTable"></div></div>
-            <div class="panel glass"><h3>Impact graph <span class="muted small" style="font-weight:400">(red = changed)</span></h3><canvas id="impactCanvas" class="arch-canvas"></canvas></div>
-          </div>
-          <div class="panel glass"><h3>Notes</h3><ul class="notes" id="impactNotes"></ul></div>
+        </article>
+        <div id="impactResult" class="stack hidden">
+          <div class="kpis" id="impactCards"></div>
+          <article class="card"><header class="card-head"><h3 data-i18n="im.graph">Impact graph</h3></header><div class="mini-stage"><canvas id="impactCanvas"></canvas></div><div class="legend" id="impactLegend"></div></article>
+          <article class="card"><header class="card-head"><h3 data-i18n="im.table">Affected components</h3></header><div id="impactTable"></div></article>
+          <article class="card"><header class="card-head"><h3 data-i18n="common.notes">Notes</h3></header><ul class="notes" id="impactNotes"></ul></article>
         </div>
       </section>
 
-      <!-- ================================ GIT ================================ -->
+      <!-- GIT -->
       <section id="tab-git" class="tab">
-        <div id="gitUnavailable" class="panel glass hidden"></div>
-        <div id="gitBody" class="hidden" style="display:flex;flex-direction:column;gap:16px">
-          <div class="cards" id="gitCards"></div>
-          <div class="panel glass">
-            <h3>Architecture evolution <span class="muted small" style="font-weight:400">— profiled snapshots, oldest → newest</span></h3>
-            <canvas id="gitChart" class="chart" height="300"></canvas>
-            <div class="muted small" id="gitChartLegend"></div>
-          </div>
-          <div class="panel glass"><h3>Structural flags</h3><div id="gitFlags"></div></div>
-          <div class="panel glass"><h3>Commit timeline</h3><div id="gitCommits"></div></div>
-          <div class="panel glass"><h3>Notes &amp; limitations</h3><ul class="notes" id="gitNotes"></ul></div>
+        <article id="gitUnavailable" class="card hidden"></article>
+        <div id="gitBody" class="stack hidden">
+          <div class="kpis" id="gitCards"></div>
+          <article class="card">
+            <header class="card-head"><h3 data-i18n="git.evo">Evolution per snapshot</h3><span class="card-note" data-i18n="git.evo.note">Oldest on the left. Each chart has its own scale.</span></header>
+            <div id="gitCharts" class="multiples"></div>
+          </article>
+          <article class="card"><header class="card-head"><h3 data-i18n="git.flags">Structural flags</h3></header><div id="gitFlags"></div></article>
+          <article class="card"><header class="card-head"><h3 data-i18n="git.commits">Commits</h3></header><div id="gitCommits"></div></article>
+          <article class="card"><header class="card-head"><h3 data-i18n="common.limits">Limitations</h3></header><ul class="notes" id="gitNotes"></ul></article>
         </div>
       </section>
 
-      <!-- =============================== DOCS ================================ -->
+      <!-- DOCS -->
       <section id="tab-docs" class="tab">
-        <div class="panel glass docs-toolbar">
-          <div class="seg" id="docSegment">
-            <button data-doc="analysis" class="active">Analysis report</button>
-            <button data-doc="docs">Technical documentation</button>
-            <button data-doc="architecture">Architecture doc</button>
+        <div class="toolbar">
+          <div class="seg" id="docSegment" role="group">
+            <button data-doc="analysis" class="active" data-i18n="doc.analysis">Analysis report</button>
+            <button data-doc="docs" data-i18n="doc.docs">Technical docs</button>
+            <button data-doc="architecture" data-i18n="doc.arch">Architecture</button>
           </div>
-          <div class="btn-row">
-            <a class="btn small" id="docHtmlLink" href="#" target="_blank" rel="noopener">Open HTML</a>
-            <a class="btn small" id="docMdLink" href="#" download>Download .md</a>
-            <button class="btn small primary" id="docCopyBtn">Copy Markdown</button>
+          <div class="seg seg-sm" id="docMode" role="group">
+            <button data-mode="rendered" class="active" data-i18n="doc.rendered">Rendered</button>
+            <button data-mode="raw" data-i18n="doc.raw">Markdown</button>
           </div>
+          <div class="top-spacer"></div>
+          <a class="btn sm" id="docHtmlLink" href="#" target="_blank" rel="noopener" data-i18n="doc.openhtml">Open HTML</a>
+          <a class="btn sm" id="docMdLink" href="#" download data-i18n="doc.download">Download .md</a>
+          <button class="btn sm primary" id="docCopyBtn" data-i18n="doc.copy">Copy Markdown</button>
         </div>
-        <div class="panel glass doc-preview"><pre id="docPreview" class="doc-pre">Analyze a project to generate documentation.</pre></div>
+        <article class="card doc-card">
+          <div id="docRendered" class="prose"></div>
+          <pre id="docPreview" class="doc-raw hidden"></pre>
+        </article>
       </section>
 
-      <!-- ============================== SETTINGS ============================== -->
+      <!-- SETTINGS -->
       <section id="tab-settings" class="tab">
-        <div class="grid two">
-          <div class="panel glass">
-            <h3>Analysis settings <span class="muted small" style="font-weight:400">— saved in data/settings.json, applied to new analyses</span></h3>
+        <div class="grid g-2 align-start">
+          <article class="card">
+            <header class="card-head"><h3 data-i18n="set.analysis">Analysis defaults</h3><span class="card-note" data-i18n="set.analysis.note">Saved to data/settings.json, used by the next analysis</span></header>
             <form id="settingsForm">
               <div class="form-grid">
-                <label class="field">Max file size (KB)<input type="number" id="setMaxFileSize" min="1" max="20480" required></label>
-                <label class="field">Max files to scan<input type="number" id="setMaxFiles" min="1" max="200000" required></label>
-                <label class="field">Dead code threshold (0–1)<input type="number" id="setDeadThreshold" min="0" max="1" step="0.05" required></label>
-                <label class="field">Git: max commits<input type="number" id="setGitCommits" min="1" max="500" required></label>
-                <label class="field">Git: snapshot commits<input type="number" id="setGitSnapshots" min="1" max="60" required></label>
-                <label class="field">Graph node budget<input type="number" id="setGraphNodes" min="10" max="3000" required></label>
+                <label class="field"><span data-i18n="set.maxsize">Max file size (KB)</span><input type="number" id="setMaxFileSize" min="1" max="20480" required></label>
+                <label class="field"><span data-i18n="set.maxfiles">Max files to scan</span><input type="number" id="setMaxFiles" min="1" max="200000" required></label>
+                <label class="field"><span data-i18n="set.dead">Dead code threshold (0 to 1)</span><input type="number" id="setDeadThreshold" min="0" max="1" step="0.05" required></label>
+                <label class="field"><span data-i18n="set.gitmax">Git: max commits</span><input type="number" id="setGitCommits" min="1" max="500" required></label>
+                <label class="field"><span data-i18n="set.gitsnap">Git: snapshot commits</span><input type="number" id="setGitSnapshots" min="1" max="60" required></label>
+                <label class="field"><span data-i18n="set.nodes">Graph node budget</span><input type="number" id="setGraphNodes" min="10" max="3000" required></label>
               </div>
-              <label class="check" style="margin-bottom:10px"><input type="checkbox" id="setComputeGit"> Analyze Git history when available</label>
-              <label class="field">Exclude patterns (one per line, glob syntax; patterns with “/” match relative paths)
+              <label class="switch block"><input type="checkbox" id="setComputeGit"><span></span><em data-i18n="set.git">Analyze Git history when available</em></label>
+              <label class="field"><span data-i18n="set.excludes">Exclude patterns, one per line (glob; a pattern with "/" matches relative paths)</span>
                 <textarea id="setExcludes" spellcheck="false"></textarea>
               </label>
-              <h3 style="margin-top:16px">Health weights <span class="muted small" style="font-weight:400">(normalised before use)</span></h3>
-              <div class="weights-grid" id="weightGrid"></div>
+              <h4 class="sub-title" data-i18n="set.weights">Health weights (normalised before use)</h4>
+              <div class="weights" id="weightGrid"></div>
               <div class="form-actions">
-                <button type="submit" class="btn primary">Save settings</button>
-                <button type="button" class="btn" id="settingsResetBtn">Reset defaults</button>
-                <span id="settingsStatus" class="small"></span>
+                <button type="submit" class="btn primary" data-i18n="set.save">Save settings</button>
+                <button type="button" class="btn" id="settingsResetBtn" data-i18n="set.reset">Reset to defaults</button>
+                <span id="settingsStatus" class="status-text"></span>
               </div>
             </form>
-          </div>
-          <div class="panel glass">
-            <h3>Privacy &amp; safety</h3>
-            <ul class="privacy-list">
-              <li><b>Local-first:</b> all analysis runs on this machine. Source code is never uploaded; the server makes no outbound calls.</li>
-              <li><b>Read-only:</b> scanned projects are only read. Nothing is modified, moved or deleted in them.</li>
-              <li><b>No code execution:</b> files are parsed as data (Python AST / tree-sitter), never imported or run.</li>
-              <li><b>Path traversal protection:</b> file endpoints only accept project-relative paths that resolve inside the project root; symlink escapes are rejected.</li>
-              <li><b>Resource limits:</b> file size, file count, total parse budget and graph node budgets are configurable.</li>
-              <li><b>No AI integration:</b> this build contains no LLM or external AI calls. Anything added later must stay optional and explicitly configured.</li>
-              <li><b>Network exposure:</b> the server binds to 127.0.0.1 by default and has no authentication. Do not expose it to untrusted networks.</li>
-            </ul>
-            <h3 style="margin-top:18px">Maintenance</h3>
-            <div class="btn-row">
-              <button class="btn small" id="clearCacheBtn">Clear parse cache</button>
-              <span class="muted small" id="cacheInfo"></span>
-            </div>
-            <h3 style="margin-top:18px">API</h3>
-            <p class="muted small" style="margin:0">Interactive API docs: <a href="/api/docs" target="_blank" rel="noopener">/api/docs</a> · Health check: <a href="/api/health" target="_blank" rel="noopener">/api/health</a></p>
+          </article>
+          <div class="stack">
+            <article class="card">
+              <header class="card-head"><h3 data-i18n="set.display">Display</h3></header>
+              <div class="pref-row"><span data-i18n="set.lang">Language</span><div class="seg seg-sm" id="langSwitch2" role="group"><button data-lang="en">English</button><button data-lang="id">Bahasa Indonesia</button></div></div>
+              <div class="pref-row"><span data-i18n="set.theme">Theme</span><div class="seg seg-sm" id="themeSwitch" role="group"><button data-theme-set="light" data-i18n="set.light">Light</button><button data-theme-set="dark" data-i18n="set.dark">Dark</button></div></div>
+            </article>
+            <article class="card">
+              <header class="card-head"><h3 data-i18n="set.privacy">Privacy and safety</h3></header>
+              <ul class="checklist">
+                <li><b data-i18n="priv.local.t">Local only.</b> <span data-i18n="priv.local">Analysis runs on this machine. Source code is never uploaded and the server makes no outbound calls.</span></li>
+                <li><b data-i18n="priv.ro.t">Read-only.</b> <span data-i18n="priv.ro">Scanned projects are only read. Nothing is modified, moved or deleted.</span></li>
+                <li><b data-i18n="priv.exec.t">No code execution.</b> <span data-i18n="priv.exec">Files are parsed as data (Python AST, tree-sitter), never imported or run.</span></li>
+                <li><b data-i18n="priv.path.t">Path protection.</b> <span data-i18n="priv.path">File endpoints only accept project-relative paths that stay inside the project root.</span></li>
+                <li><b data-i18n="priv.ai.t">No AI calls.</b> <span data-i18n="priv.ai">This build contains no LLM or external AI integration.</span></li>
+                <li><b data-i18n="priv.net.t">Loopback by default.</b> <span data-i18n="priv.net">The server binds to 127.0.0.1 and has no login. Do not expose it to untrusted networks.</span></li>
+              </ul>
+            </article>
+            <article class="card">
+              <header class="card-head"><h3 data-i18n="set.maint">Maintenance</h3></header>
+              <div class="pref-row"><span id="cacheInfo" class="muted"></span><button class="btn sm" id="clearCacheBtn" data-i18n="set.clearcache">Clear parse cache</button></div>
+              <div class="pref-row"><span data-i18n="set.api">API docs</span><a class="btn sm" href="/api/docs" target="_blank" rel="noopener">/api/docs</a></div>
+            </article>
+            <article class="card about">
+              <header class="card-head"><h3 data-i18n="set.about">About</h3></header>
+              <p><b>Code Archaeologist</b> <span id="aboutVersion"></span></p>
+              <p><span data-i18n="credit.by">Built by</span> <b>ZetaGo-Aurum</b> <span class="muted" data-i18n="credit.brand">under the ALEOCROPHIC brand</span></p>
+              <p class="muted" data-i18n="about.license">Released under the MIT License. See LICENSE in the repository.</p>
+              <p class="muted small" id="dataDirLabel"></p>
+            </article>
           </div>
         </div>
       </section>
+
+      <footer class="foot">
+        <span>Code Archaeologist</span>
+        <span><span data-i18n="credit.by">Built by</span> ZetaGo-Aurum</span>
+        <span>MIT License</span>
+      </footer>
     </main>
   </div>
 </div>
-<div id="toast" class="toast hidden"></div>
+<div id="tip" class="tip" role="tooltip" hidden></div>
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+<script src="/static/i18n.js"></script>
 <script src="/static/app.js"></script>
 </body>
 </html>
