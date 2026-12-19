@@ -1,0 +1,9 @@
+[project]
+name = "demo-shop"
+version = "0.1.0"
+description = "Sample project for Code Archaeologist"
+requires-python = ">=3.12"
+dependencies = ["fastapi>=0.110", "pydantic>=2.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

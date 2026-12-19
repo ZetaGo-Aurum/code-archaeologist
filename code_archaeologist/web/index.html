@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Code Archaeologist — Codebase Archaeology &amp; Architecture Intelligence</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar glass">
+    <div class="logo">
+      <div class="logo-mark">CA</div>
+      <div>
+        <div class="logo-title">Code Archaeologist</div>
+        <div class="logo-sub" id="versionLabel">local-first</div>
+      </div>
+    </div>
+    <nav id="nav" aria-label="Main navigation">
+      <button class="nav-btn active" data-tab="overview"><span class="ico">◈</span> Overview</button>
+      <button class="nav-btn" data-tab="explorer"><span class="ico">▤</span> Project Explorer</button>
+      <button class="nav-btn" data-tab="graph"><span class="ico">◉</span> Dependency Graph</button>
+      <button class="nav-btn" data-tab="architecture"><span class="ico">▦</span> Architecture Map</button>
+      <button class="nav-btn" data-tab="deadcode"><span class="ico">◌</span> Dead Code <span class="badge hidden" id="navDeadBadge">0</span></button>
+      <button class="nav-btn" data-tab="complexity"><span class="ico">∿</span> Complexity</button>
+      <button class="nav-btn" data-tab="impact"><span class="ico">↯</span> Change Impact</button>
+      <button class="nav-btn" data-tab="git"><span class="ico">⏱</span> Git Archaeology</button>
+      <button class="nav-btn" data-tab="docs"><span class="ico">✎</span> Documentation</button>
+      <button class="nav-btn" data-tab="settings"><span class="ico">⚙</span> Settings</button>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="local-badge">LOCAL-FIRST · READ-ONLY</div>
+      <div class="muted small" id="dataDirLabel"></div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar glass">
+      <div class="project-picker">
+        <select id="projectSelect" title="Analyzed projects"></select>
+        <button id="deleteProjectBtn" class="btn ghost small" title="Remove the selected project from the database (project files are never touched)">✕</button>
+      </div>
+      <form id="addProjectForm" class="add-form" autocomplete="off">
+        <input id="projectPathInput" type="text" placeholder="Path to a project folder (e.g. C:\dev\my-app or /home/me/my-app)" spellcheck="false">
+        <button type="submit" class="btn primary" id="analyzeBtn">Analyze project</button>
+      </form>
+      <div class="topbar-status">
+        <button id="reanalyzeBtn" class="btn ghost small" title="Re-run the analysis on the selected project">Re-analyze</button>
+        <span id="healthChip" class="chip hidden"></span>
+      </div>
+    </header>
+
+    <div id="jobBar" class="job-bar hidden">
+      <div class="job-info">
+        <span id="jobStage">analyzing</span>
+        <span id="jobMessage" class="muted"></span>
+      </div>
+      <div class="progress"><div id="jobProgress" class="progress-fill"></div></div>
+      <button id="cancelJobBtn" class="btn small danger">Cancel</button>
+    </div>
+
+    <main id="content" class="content">
+      <!-- ============================== OVERVIEW ============================== -->
+      <section id="tab-overview" class="tab active">
+        <div class="empty-state" id="emptyState">
+          <h2>Examine a codebase like an archaeologist</h2>
+          <p>Enter the path of a local project folder in the box above and press <b>Analyze project</b>. The tool scans the folder (read-only), builds dependency graphs, finds circular dependencies and dead code candidates, infers the architecture, scores architectural health and fingerprints the codebase DNA.</p>
+          <p>Nothing is uploaded anywhere. Scanned code is never executed. Try a sample project from the repository: <code>samples/demo_shop</code>.</p>
+        </div>
+        <div id="overviewBody" class="hidden" style="display:flex;flex-direction:column;gap:16px">
+          <div class="cards" id="statCards"></div>
+          <div class="grid two">
+            <div class="panel glass">
+              <h3>Architectural health <span class="muted small" style="font-weight:400">— heuristic, not an industry standard</span></h3>
+              <div id="healthGauge"></div>
+              <ul class="issue-list" id="healthIssues"></ul>
+            </div>
+            <div class="panel glass">
+              <h3>Architecture inference</h3>
+              <div id="archMiniSummary" class="muted" style="font-size:12.5px;margin-bottom:10px"></div>
+              <div id="archBars"></div>
+            </div>
+          </div>
+          <div class="grid two">
+            <div class="panel glass">
+              <h3>Complexity distribution</h3>
+              <div id="complexityBars"></div>
+              <div class="muted small" id="complexityNote" style="margin-top:10px"></div>
+            </div>
+            <div class="panel glass">
+              <h3>Languages</h3>
+              <div id="langBars"></div>
+              <h3 style="margin-top:16px">File categories</h3>
+              <div id="categoryBars"></div>
+            </div>
+          </div>
+          <div class="panel glass">
+            <h3>Codebase DNA <span class="muted small" style="font-weight:400">— structural fingerprint</span></h3>
+            <div class="grid two" style="align-items:center">
+              <div>
+                <div class="kv" id="dnaKv"></div>
+                <div style="margin-top:10px" id="dnaTech"></div>
+              </div>
+              <div><canvas id="dnaRadar" class="chart" height="260"></canvas></div>
+            </div>
+          </div>
+          <div class="panel glass" id="warningsPanel">
+            <h3>Warnings &amp; analysis notes</h3>
+            <div id="warningsList" class="muted small"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== EXPLORER ============================== -->
+      <section id="tab-explorer" class="tab">
+        <div class="explorer">
+          <aside class="panel glass explorer-left">
+            <input id="explorerSearch" type="text" placeholder="Search files, classes, functions…" autocomplete="off" spellcheck="false">
+            <div id="explorerResults" class="search-results hidden"></div>
+            <div id="fileTree" class="file-tree"></div>
+          </aside>
+          <div class="panel glass explorer-right" id="fileDetail">
+            <div class="file-body"><div class="muted">Select a file from the tree to inspect its symbols, dependencies and source.</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =============================== GRAPH ================================ -->
+      <section id="tab-graph" class="tab">
+        <div class="panel glass graph-toolbar">
+          <div class="seg" id="graphLevel">
+            <button data-level="file" class="active">Files</button>
+            <button data-level="symbol">Symbols</button>
+          </div>
+          <input id="graphSearch" type="text" placeholder="Highlight nodes…" autocomplete="off" spellcheck="false">
+          <label class="check"><input type="checkbox" id="graphCyclesOnly"> Cycles only</label>
+          <label class="check"><input type="checkbox" id="graphCluster"> Cluster by module</label>
+          <button class="btn small" id="graphMoreBtn" title="Request a larger node budget from the server">Load more nodes</button>
+          <button class="btn small" id="graphFitBtn">Fit view</button>
+          <span id="graphMeta" class="muted small"></span>
+        </div>
+        <div class="graph-wrap glass">
+          <canvas id="graphCanvas"></canvas>
+          <div id="graphLegend" class="graph-legend"></div>
+          <div id="graphHover" class="graph-hover hidden"></div>
+          <div id="graphDetail" class="graph-detail glass hidden"></div>
+          <div class="graph-hint muted small">Drag to pan · Wheel to zoom · Click a node for details · Double-click background to fit</div>
+        </div>
+      </section>
+
+      <!-- ============================= ARCHITECTURE =========================== -->
+      <section id="tab-architecture" class="tab">
+        <div class="panel glass">
+          <h3>Architecture inference <span class="muted small" style="font-weight:400">— an inference from structure and naming, not a fact</span></h3>
+          <div id="archSummary" style="font-size:13px;color:#d5dcf5;margin-bottom:14px"></div>
+          <div id="patternList"></div>
+        </div>
+        <div class="grid two">
+          <div class="panel glass"><h3>Detected layers</h3><div id="layerList"></div></div>
+          <div class="panel glass"><h3>Components (top-level modules)</h3><div id="componentTable"></div></div>
+        </div>
+        <div class="panel glass">
+          <h3>Component dependency map</h3>
+          <canvas id="archCanvas" class="arch-canvas"></canvas>
+          <div class="muted small" style="margin-top:8px">Arrows show imports between top-level modules. Click a node to open its files in the explorer.</div>
+        </div>
+        <div class="panel glass"><h3>Limitations</h3><ul class="notes" id="archNotes"></ul></div>
+      </section>
+
+      <!-- ============================== DEAD CODE ============================= -->
+      <section id="tab-deadcode" class="tab">
+        <div class="panel glass">
+          <h3>Dead code candidates</h3>
+          <div id="deadSummary" class="muted" style="font-size:12.5px"></div>
+          <div id="deadSignals" style="margin-top:6px"></div>
+          <div class="filters">
+            <select id="deadTier">
+              <option value="">All tiers</option>
+              <option value="likely">Likely dead</option>
+              <option value="possible">Possibly dead</option>
+              <option value="review">Needs review</option>
+            </select>
+            <select id="deadKind">
+              <option value="">All kinds</option>
+              <option value="function">Function</option>
+              <option value="method">Method</option>
+              <option value="class">Class</option>
+              <option value="variable">Variable</option>
+              <option value="import">Unused import</option>
+              <option value="module">Module</option>
+            </select>
+            <label class="check"><input type="checkbox" id="deadAboveThreshold"> Above configured threshold only</label>
+            <span class="muted small" id="deadCount"></span>
+          </div>
+          <div id="deadTable"></div>
+        </div>
+        <div class="panel glass"><h3>Why these scores? (limitations)</h3><ul class="notes" id="deadLimits"></ul></div>
+      </section>
+
+      <!-- ============================== COMPLEXITY ============================ -->
+      <section id="tab-complexity" class="tab">
+        <div class="cards" id="complexityCards"></div>
+        <div class="grid two">
+          <div class="panel glass"><h3>Distribution</h3><div id="complexityBarsFull"></div></div>
+          <div class="panel glass"><h3>Most complex functions</h3><div id="topComplex"></div></div>
+        </div>
+        <div class="panel glass">
+          <h3>Files</h3>
+          <div class="filters">
+            <input id="complexityFilter" type="text" placeholder="Filter files…" autocomplete="off" spellcheck="false">
+            <select id="complexitySort">
+              <option value="max">Sort: max complexity</option>
+              <option value="sum">Sort: complexity sum</option>
+              <option value="loc">Sort: LOC</option>
+              <option value="mi">Sort: lowest maintainability index</option>
+              <option value="path">Sort: path</option>
+            </select>
+          </div>
+          <div id="complexityTable"></div>
+        </div>
+        <div class="panel glass"><h3>Notes</h3><ul class="notes" id="complexityNotes"></ul></div>
+      </section>
+
+      <!-- =============================== IMPACT =============================== -->
+      <section id="tab-impact" class="tab">
+        <div class="panel glass">
+          <h3>Change impact prediction</h3>
+          <p class="muted small" style="margin-top:0">Select the source files you plan to change. Code Archaeologist walks the dependency graph backwards, follows inheritance and call edges and estimates which components may be affected — with depth, confidence and an explanation.</p>
+          <div class="impact-picker">
+            <select id="impactFileSelect"></select>
+            <button id="impactAddBtn" class="btn small">Add file</button>
+            <button id="impactRunBtn" class="btn primary">Predict impact</button>
+          </div>
+          <div id="impactSelected" class="chips"></div>
+        </div>
+        <div id="impactResult" class="hidden" style="display:flex;flex-direction:column;gap:16px">
+          <div class="cards" id="impactCards"></div>
+          <div class="grid two">
+            <div class="panel glass"><h3>Impacted components</h3><div id="impactTable"></div></div>
+            <div class="panel glass"><h3>Impact graph <span class="muted small" style="font-weight:400">(red = changed)</span></h3><canvas id="impactCanvas" class="arch-canvas"></canvas></div>
+          </div>
+          <div class="panel glass"><h3>Notes</h3><ul class="notes" id="impactNotes"></ul></div>
+        </div>
+      </section>
+
+      <!-- ================================ GIT ================================ -->
+      <section id="tab-git" class="tab">
+        <div id="gitUnavailable" class="panel glass hidden"></div>
+        <div id="gitBody" class="hidden" style="display:flex;flex-direction:column;gap:16px">
+          <div class="cards" id="gitCards"></div>
+          <div class="panel glass">
+            <h3>Architecture evolution <span class="muted small" style="font-weight:400">— profiled snapshots, oldest → newest</span></h3>
+            <canvas id="gitChart" class="chart" height="300"></canvas>
+            <div class="muted small" id="gitChartLegend"></div>
+          </div>
+          <div class="panel glass"><h3>Structural flags</h3><div id="gitFlags"></div></div>
+          <div class="panel glass"><h3>Commit timeline</h3><div id="gitCommits"></div></div>
+          <div class="panel glass"><h3>Notes &amp; limitations</h3><ul class="notes" id="gitNotes"></ul></div>
+        </div>
+      </section>
+
+      <!-- =============================== DOCS ================================ -->
+      <section id="tab-docs" class="tab">
+        <div class="panel glass docs-toolbar">
+          <div class="seg" id="docSegment">
+            <button data-doc="analysis" class="active">Analysis report</button>
+            <button data-doc="docs">Technical documentation</button>
+            <button data-doc="architecture">Architecture doc</button>
+          </div>
+          <div class="btn-row">
+            <a class="btn small" id="docHtmlLink" href="#" target="_blank" rel="noopener">Open HTML</a>
+            <a class="btn small" id="docMdLink" href="#" download>Download .md</a>
+            <button class="btn small primary" id="docCopyBtn">Copy Markdown</button>
+          </div>
+        </div>
+        <div class="panel glass doc-preview"><pre id="docPreview" class="doc-pre">Analyze a project to generate documentation.</pre></div>
+      </section>
+
+      <!-- ============================== SETTINGS ============================== -->
+      <section id="tab-settings" class="tab">
+        <div class="grid two">
+          <div class="panel glass">
+            <h3>Analysis settings <span class="muted small" style="font-weight:400">— saved in data/settings.json, applied to new analyses</span></h3>
+            <form id="settingsForm">
+              <div class="form-grid">
+                <label class="field">Max file size (KB)<input type="number" id="setMaxFileSize" min="1" max="20480" required></label>
+                <label class="field">Max files to scan<input type="number" id="setMaxFiles" min="1" max="200000" required></label>
+                <label class="field">Dead code threshold (0–1)<input type="number" id="setDeadThreshold" min="0" max="1" step="0.05" required></label>
+                <label class="field">Git: max commits<input type="number" id="setGitCommits" min="1" max="500" required></label>
+                <label class="field">Git: snapshot commits<input type="number" id="setGitSnapshots" min="1" max="60" required></label>
+                <label class="field">Graph node budget<input type="number" id="setGraphNodes" min="10" max="3000" required></label>
+              </div>
+              <label class="check" style="margin-bottom:10px"><input type="checkbox" id="setComputeGit"> Analyze Git history when available</label>
+              <label class="field">Exclude patterns (one per line, glob syntax; patterns with “/” match relative paths)
+                <textarea id="setExcludes" spellcheck="false"></textarea>
+              </label>
+              <h3 style="margin-top:16px">Health weights <span class="muted small" style="font-weight:400">(normalised before use)</span></h3>
+              <div class="weights-grid" id="weightGrid"></div>
+              <div class="form-actions">
+                <button type="submit" class="btn primary">Save settings</button>
+                <button type="button" class="btn" id="settingsResetBtn">Reset defaults</button>
+                <span id="settingsStatus" class="small"></span>
+              </div>
+            </form>
+          </div>
+          <div class="panel glass">
+            <h3>Privacy &amp; safety</h3>
+            <ul class="privacy-list">
+              <li><b>Local-first:</b> all analysis runs on this machine. Source code is never uploaded; the server makes no outbound calls.</li>
+              <li><b>Read-only:</b> scanned projects are only read. Nothing is modified, moved or deleted in them.</li>
+              <li><b>No code execution:</b> files are parsed as data (Python AST / tree-sitter), never imported or run.</li>
+              <li><b>Path traversal protection:</b> file endpoints only accept project-relative paths that resolve inside the project root; symlink escapes are rejected.</li>
+              <li><b>Resource limits:</b> file size, file count, total parse budget and graph node budgets are configurable.</li>
+              <li><b>No AI integration:</b> this build contains no LLM or external AI calls. Anything added later must stay optional and explicitly configured.</li>
+              <li><b>Network exposure:</b> the server binds to 127.0.0.1 by default and has no authentication. Do not expose it to untrusted networks.</li>
+            </ul>
+            <h3 style="margin-top:18px">Maintenance</h3>
+            <div class="btn-row">
+              <button class="btn small" id="clearCacheBtn">Clear parse cache</button>
+              <span class="muted small" id="cacheInfo"></span>
+            </div>
+            <h3 style="margin-top:18px">API</h3>
+            <p class="muted small" style="margin:0">Interactive API docs: <a href="/api/docs" target="_blank" rel="noopener">/api/docs</a> · Health check: <a href="/api/health" target="_blank" rel="noopener">/api/health</a></p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+<div id="toast" class="toast hidden"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

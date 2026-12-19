@@ -1,0 +1,29 @@
+# Virtual environment (portable local venv)
+.venv/
+venv/
+
+# Runtime data (SQLite database, cache, generated reports)
+data/
+*.db
+*.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Test / scratch output
+/tmp/
+/out/
+.pytest_tmp/
