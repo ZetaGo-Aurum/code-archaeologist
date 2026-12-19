@@ -1252,17 +1252,17 @@
     var s = String(text);
     if (Object.prototype.hasOwnProperty.call(EXACT, s)) return EXACT[s];
     // Split into sentences at ". " followed by an upper-case letter or a quote, keep the rest intact.
-    if (s.indexOf('; ') > 0 && !/[.!?]\s/.test(s)) {
+    var parts = s.split(/(?<=[.!?])\s+(?=[A-Z'"(])/);
+    var whole = parts.length === 1 ? translateSentence(s) : parts.map(translateSentence).join(' ');
+    // Fallback for impact explanations joined with "; " (each part is its own sentence).
+    if (whole === s && s.indexOf('; ') > 0) {
       var semi = s.split('; ');
       var tail = semi[semi.length - 1].replace(/ \.\.\.$/, '');
       var more = tail !== semi[semi.length - 1];
       semi[semi.length - 1] = tail;
-      var joined = semi.map(translateSentence).join('; ') + (more ? ' ...' : '');
-      if (joined !== s) return joined;
+      return semi.map(translateSentence).join('; ') + (more ? ' ...' : '');
     }
-    var parts = s.split(/(?<=[.!?])\s+(?=[A-Z'"(])/);
-    if (parts.length === 1) return translateSentence(s);
-    return parts.map(translateSentence).join(' ');
+    return whole;
   }
 
   window.CA_I18N = { dict: { en: en, id: id }, translate: translate };
